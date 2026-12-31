@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>資料を探す | Drive Docs Kit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b101c;color:#f3f6ff;font:16px/1.7 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:5vw 4vw}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between}b{color:#68e4d5;letter-spacing:.13em}small,p{color:#b6c3dc}h1{font-size:clamp(29px,4vw,48px);margin:25px 0 10px}
+input,button,a{font:inherit;color:inherit;border:1px solid #475672;border-radius:10px;background:#151f33;padding:9px 15px}
+input{width:100%;padding:16px;margin:8px 0 18px}input::placeholder{color:#acbbd4}button,a{cursor:pointer;min-height:46px}
+button[aria-pressed=true],a{background:#76ebd8;color:#071829;border-color:transparent}
+:focus-visible{outline:3px solid #ffce70;outline-offset:3px}button:hover,a:hover{border-color:white}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:15px}
+article{display:flex;flex-direction:column;background:#151e30;border:1px solid #2c3952;padding:22px;border-radius:16px;overflow-wrap:anywhere}
+article b{font-size:13px}h2{font-size:21px;margin:8px 0}article p{margin:0 0 22px;flex:1}.row{justify-content:space-between}a{text-decoration:none;font-weight:bold;font-size:14px}
+</style>
+<main><header><b>◈　DRIVE DOCS KIT</b><small>ARTEMIS　/　資料ナビ</small></header>
+<h1>何をしたいですか？</h1>
+<label for="q">やりたいこと、資料名、タグで検索</label>
+<input type="search" id="q" placeholder="例　引き継ぎ　公開" maxlength="150">
+<nav aria-label="分類"></nav><p role="status"></p><section aria-label="検索結果"></section>
+<p>検索対象は登録した索引です。資料の閲覧にはリンク先の権限が必要です。</p></main>
+<script id="catalog" type="application/json">
+[
+ {"title":"はじめての引き継ぎ","category":"運用","summary":"担当交代の前に、管理場所と確認者を一覧にします。","tags":["初日","担当変更"],"url":""},
+ {"title":"サイトを公開する前に","category":"公開","summary":"公開範囲とリンク先を確認。引き継ぎ時のチェックにも。","tags":["権限","見直し"],"url":""},
+ {"title":"前の版に戻す手順","category":"復旧","summary":"更新後に不具合が出たときの判断と確認ポイント。","tags":["復元","障害"],"url":""},
+ {"title":"AIに更新を頼むとき","category":"運用","summary":"変更の理由、影響範囲、戻し方を記録するためのひな形。","tags":["プロンプト","記録"],"url":""}
+]
+</script>
+<script>
+'use strict';
+const get=s=>document.querySelector(s), input=get('#q'), results=get('section');
+const make=(tag,text)=>{const node=document.createElement(tag);node.textContent=text;return node};
+const norm=s=>s.normalize('NFKC').toLowerCase();
+const docs=JSON.parse(get('#catalog').textContent);
+let active=null;
+function render(){
+ const words=norm(input.value).trim().split(/\s+/);
+ results.replaceChildren();
+ for(const d of docs){
+  const hay=norm([d.title,d.category,d.summary,...d.tags].join(' '));
+  if((active!==null&&active!==d.category)||!words.every(w=>hay.includes(w)))continue;
+  const card=make('article',''), row=make('div',''); row.className='row';
+  row.append(make('small',d.tags.map(t=>'#'+t).join('　')));
+  if(/^https:\/\/(docs|drive)\.google\.com\/[a-zA-Z0-9_/?=&.%#-]+$/.test(d.url)){
+   const link=make('a','資料を開く ↗');link.href=d.url;link.target='_blank';link.rel='noopener noreferrer';
+   link.setAttribute('aria-label',d.title+'を新しいタブで開く');row.append(link);
+  }else row.append(make('small',d.url?'URLを確認':'サンプル'));
+  card.append(make('b',d.category),make('h2',d.title),make('p',d.summary),row);results.append(card);
+ }
+ get('[role=status]').textContent=results.childElementCount+' 件'+(results.childElementCount?'':'　検索語を減らすか、分類を「すべて」に戻してください。');
+}
+for(const c of [null,...new Set(docs.map(d=>d.category))]){
+ const btn=make('button',c??'すべて');btn.setAttribute('aria-pressed',String(c===active));
+ btn.onclick=()=>{active=c;for(const b of get('nav').children)b.setAttribute('aria-pressed',String(b===btn));render()};
+ get('nav').append(btn);
+}
+input.oninput=render;render();
+</script></html>

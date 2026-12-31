@@ -1,0 +1,9 @@
+*
+!.gitignore
+!index.html
+!build.py
+!README.md
+!LICENSE
+!test_build.py
+!HANDOVER.md
+!preview.png

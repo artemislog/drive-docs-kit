@@ -1,60 +1,2051 @@
-<!doctype html>
-<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<title>資料を探す | Drive Docs Kit</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#0b101c;color:#f3f6ff;font:16px/1.7 system-ui,sans-serif}
-main{max-width:1080px;margin:auto;padding:5vw 4vw}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-header{justify-content:space-between}b{color:#68e4d5;letter-spacing:.13em}small,p{color:#b6c3dc}h1{font-size:clamp(29px,4vw,48px);margin:25px 0 10px}
-input,button,a{font:inherit;color:inherit;border:1px solid #475672;border-radius:10px;background:#151f33;padding:9px 15px}
-input{width:100%;padding:16px;margin:8px 0 18px}input::placeholder{color:#acbbd4}button,a{cursor:pointer;min-height:46px}
-button[aria-pressed=true],a{background:#76ebd8;color:#071829;border-color:transparent}
-:focus-visible{outline:3px solid #ffce70;outline-offset:3px}button:hover,a:hover{border-color:white}
-section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:15px}
-article{display:flex;flex-direction:column;background:#151e30;border:1px solid #2c3952;padding:22px;border-radius:16px;overflow-wrap:anywhere}
-article b{font-size:13px}h2{font-size:21px;margin:8px 0}article p{margin:0 0 22px;flex:1}.row{justify-content:space-between}a{text-decoration:none;font-weight:bold;font-size:14px}
-</style>
-<main><header><b>◈　DRIVE DOCS KIT</b><small>ARTEMIS　/　資料ナビ</small></header>
-<h1>何をしたいですか？</h1>
-<label for="q">やりたいこと、資料名、タグで検索</label>
-<input type="search" id="q" placeholder="例　引き継ぎ　公開" maxlength="150">
-<nav aria-label="分類"></nav><p role="status"></p><section aria-label="検索結果"></section>
-<p>検索対象は登録した索引です。資料の閲覧にはリンク先の権限が必要です。</p></main>
-<script id="catalog" type="application/json">
-[
- {"title":"はじめての引き継ぎ","category":"運用","summary":"担当交代の前に、管理場所と確認者を一覧にします。","tags":["初日","担当変更"],"url":""},
- {"title":"サイトを公開する前に","category":"公開","summary":"公開範囲とリンク先を確認。引き継ぎ時のチェックにも。","tags":["権限","見直し"],"url":""},
- {"title":"前の版に戻す手順","category":"復旧","summary":"更新後に不具合が出たときの判断と確認ポイント。","tags":["復元","障害"],"url":""},
- {"title":"AIに更新を頼むとき","category":"運用","summary":"変更の理由、影響範囲、戻し方を記録するためのひな形。","tags":["プロンプト","記録"],"url":""}
-]
-</script>
+<!DOCTYPE html>
+<html lang="ja" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex"><title>NEXUS DOCS｜Google ドライブの資料を探す</title>
+
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,Noto Sans JP,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.inset-y-0{top:0;bottom:0}.bottom-5{bottom:1.25rem}.left-0{left:0}.right-2\.5{right:.625rem}.right-5{right:1.25rem}.top-0{top:0}.top-1\/2{top:50%}.z-10{z-index:10}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.z-\[60\]{z-index:60}.mx-auto{margin-left:auto;margin-right:auto}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.ml-auto{margin-left:auto}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-14{height:3.5rem}.h-2{height:.5rem}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.h-screen{height:100vh}.min-h-\[68vh\]{min-height:68vh}.min-h-\[70vh\]{min-height:70vh}.min-h-screen{min-height:100vh}.w-1\.5{width:.375rem}.w-10{width:2.5rem}.w-14{width:3.5rem}.w-2{width:.5rem}.w-3{width:.75rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-80{width:20rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0}.max-w-2xl{max-width:42rem}.max-w-7xl{max-width:80rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-full{--tw-translate-x:-100%}.-translate-x-full,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.rotate-90{--tw-rotate:90deg}.rotate-90,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes fadeIn{0%{opacity:0}to{opacity:1}}.animate-fade-in{animation:fadeIn .25s ease-out forwards}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}@keyframes slideUp{0%{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.animate-slide-up{animation:slideUp .3s cubic-bezier(.16,1,.3,1) forwards}@keyframes spin{to{transform:rotate(1turn)}}.animate-spin{animation:spin 1s linear infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.appearance-none{-webkit-appearance:none;-moz-appearance:none;appearance:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-x-2{-moz-column-gap:.5rem;column-gap:.5rem}.gap-y-0\.5{row-gap:.125rem}.space-y-0\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.125rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.125rem*var(--tw-space-y-reverse))}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-\[11px\]{border-radius:11px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-0{border-width:0}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-400\/35{border-color:rgba(251,191,36,.35)}.border-amber-500\/25{border-color:rgba(245,158,11,.25)}.border-amber-500\/30{border-color:rgba(245,158,11,.3)}.border-blue-500\/25{border-color:rgba(59,130,246,.25)}.border-cyan-500\/25{border-color:rgba(6,182,212,.25)}.border-cyan-500\/30{border-color:rgba(6,182,212,.3)}.border-emerald-500\/25{border-color:rgba(16,185,129,.25)}.border-emerald-500\/40{border-color:rgba(16,185,129,.4)}.border-indigo-400\/40{border-color:rgba(129,140,248,.4)}.border-indigo-500\/20{border-color:rgba(99,102,241,.2)}.border-indigo-500\/30{border-color:rgba(99,102,241,.3)}.border-indigo-500\/35{border-color:rgba(99,102,241,.35)}.border-indigo-500\/40{border-color:rgba(99,102,241,.4)}.border-rose-500\/25{border-color:rgba(244,63,94,.25)}.border-rose-500\/40{border-color:rgba(244,63,94,.4)}.border-transparent{border-color:transparent}.border-violet-500\/25{border-color:rgba(139,92,246,.25)}.border-white\/\[0\.05\]{border-color:hsla(0,0%,100%,.05)}.border-white\/\[0\.06\]{border-color:hsla(0,0%,100%,.06)}.border-white\/\[0\.08\]{border-color:hsla(0,0%,100%,.08)}.border-white\/\[0\.09\]{border-color:hsla(0,0%,100%,.09)}.border-white\/\[0\.1\]{border-color:hsla(0,0%,100%,.1)}.border-t-indigo-400{--tw-border-opacity:1;border-top-color:rgb(129 140 248/var(--tw-border-opacity,1))}.bg-amber-400\/10{background-color:rgba(251,191,36,.1)}.bg-amber-400\/15{background-color:rgba(251,191,36,.15)}.bg-amber-500\/10{background-color:rgba(245,158,11,.1)}.bg-amber-500\/15{background-color:rgba(245,158,11,.15)}.bg-amber-500\/25{background-color:rgba(245,158,11,.25)}.bg-black\/70{background-color:rgba(0,0,0,.7)}.bg-blue-500\/15{background-color:rgba(59,130,246,.15)}.bg-cyan-400{--tw-bg-opacity:1;background-color:rgb(34 211 238/var(--tw-bg-opacity,1))}.bg-cyan-500\/15{background-color:rgba(6,182,212,.15)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-500\/15{background-color:rgba(16,185,129,.15)}.bg-emerald-950\/95{background-color:rgba(2,44,34,.95)}.bg-indigo-400{--tw-bg-opacity:1;background-color:rgb(129 140 248/var(--tw-bg-opacity,1))}.bg-indigo-400\/70{background-color:rgba(129,140,248,.7)}.bg-indigo-500\/15{background-color:rgba(99,102,241,.15)}.bg-indigo-500\/20{background-color:rgba(99,102,241,.2)}.bg-indigo-500\/25{background-color:rgba(99,102,241,.25)}.bg-indigo-500\/30{background-color:rgba(99,102,241,.3)}.bg-indigo-500\/40{background-color:rgba(99,102,241,.4)}.bg-indigo-500\/\[0\.07\]{background-color:rgba(99,102,241,.07)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.bg-obsidian-850\/95{background-color:rgba(17,20,32,.95)}.bg-obsidian-900{--tw-bg-opacity:1;background-color:rgb(12 14 22/var(--tw-bg-opacity,1))}.bg-obsidian-900\/40{background-color:rgba(12,14,22,.4)}.bg-obsidian-900\/80{background-color:rgba(12,14,22,.8)}.bg-obsidian-900\/90{background-color:rgba(12,14,22,.9)}.bg-obsidian-900\/95{background-color:rgba(12,14,22,.95)}.bg-obsidian-950{--tw-bg-opacity:1;background-color:rgb(7 8 13/var(--tw-bg-opacity,1))}.bg-obsidian-950\/40{background-color:rgba(7,8,13,.4)}.bg-obsidian-950\/50{background-color:rgba(7,8,13,.5)}.bg-obsidian-950\/85{background-color:rgba(7,8,13,.85)}.bg-obsidian-950\/90{background-color:rgba(7,8,13,.9)}.bg-obsidian-950\/95{background-color:rgba(7,8,13,.95)}.bg-rose-400{--tw-bg-opacity:1;background-color:rgb(251 113 133/var(--tw-bg-opacity,1))}.bg-rose-500\/15{background-color:rgba(244,63,94,.15)}.bg-rose-950\/95{background-color:rgba(76,5,25,.95)}.bg-violet-500\/15{background-color:rgba(139,92,246,.15)}.bg-white\/\[0\.03\]{background-color:hsla(0,0%,100%,.03)}.bg-white\/\[0\.04\]{background-color:hsla(0,0%,100%,.04)}.bg-white\/\[0\.05\]{background-color:hsla(0,0%,100%,.05)}.bg-white\/\[0\.06\]{background-color:hsla(0,0%,100%,.06)}.bg-white\/\[0\.08\]{background-color:hsla(0,0%,100%,.08)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-indigo-500{--tw-gradient-from:#6366f1 var(--tw-gradient-from-position);--tw-gradient-to:rgba(99,102,241,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-indigo-500\/15{--tw-gradient-from:rgba(99,102,241,.15) var(--tw-gradient-from-position);--tw-gradient-to:rgba(99,102,241,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-indigo-500\/25{--tw-gradient-from:rgba(99,102,241,.25) var(--tw-gradient-from-position);--tw-gradient-to:rgba(99,102,241,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-violet-500{--tw-gradient-to:rgba(139,92,246,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#8b5cf6 var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-cyan-500{--tw-gradient-to:#06b6d4 var(--tw-gradient-to-position)}.to-cyan-500\/15{--tw-gradient-to:rgba(6,182,212,.15) var(--tw-gradient-to-position)}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-\[1px\]{padding:1px}.px-0\.5{padding-left:.125rem;padding-right:.125rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-2{padding-bottom:.5rem}.pl-10{padding-left:2.5rem}.pl-2{padding-left:.5rem}.pl-3{padding-left:.75rem}.pl-3\.5{padding-left:.875rem}.pl-4{padding-left:1rem}.pr-1{padding-right:.25rem}.pr-20{padding-right:5rem}.pr-8{padding-right:2rem}.pt-2{padding-top:.5rem}.pt-2\.5{padding-top:.625rem}.pt-3{padding-top:.75rem}.pt-3\.5{padding-top:.875rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:JetBrains Mono,monospace}.font-sans{font-family:Inter,Noto Sans JP,sans-serif}.text-\[10\.5px\]{font-size:10.5px}.text-\[10px\]{font-size:10px}.text-\[11\.5px\]{font-size:11.5px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-100{--tw-text-opacity:1;color:rgb(254 243 199/var(--tw-text-opacity,1))}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-blue-300{--tw-text-opacity:1;color:rgb(147 197 253/var(--tw-text-opacity,1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250/var(--tw-text-opacity,1))}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249/var(--tw-text-opacity,1))}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238/var(--tw-text-opacity,1))}.text-cyan-400\/80{color:rgba(34,211,238,.8)}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-indigo-100{--tw-text-opacity:1;color:rgb(224 231 255/var(--tw-text-opacity,1))}.text-indigo-200{--tw-text-opacity:1;color:rgb(199 210 254/var(--tw-text-opacity,1))}.text-indigo-200\/90{color:rgba(199,210,254,.9)}.text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252/var(--tw-text-opacity,1))}.text-indigo-300\/70{color:rgba(165,180,252,.7)}.text-indigo-400{--tw-text-opacity:1;color:rgb(129 140 248/var(--tw-text-opacity,1))}.text-rose-200{--tw-text-opacity:1;color:rgb(254 205 211/var(--tw-text-opacity,1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175/var(--tw-text-opacity,1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-violet-300{--tw-text-opacity:1;color:rgb(196 181 253/var(--tw-text-opacity,1))}.text-violet-400{--tw-text-opacity:1;color:rgb(167 139 250/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-slate-500::-moz-placeholder{--tw-placeholder-opacity:1;color:rgb(100 116 139/var(--tw-placeholder-opacity,1))}.placeholder-slate-500::placeholder{--tw-placeholder-opacity:1;color:rgb(100 116 139/var(--tw-placeholder-opacity,1))}.opacity-0{opacity:0}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-indigo-500\/25{--tw-shadow-color:rgba(99,102,241,.25);--tw-shadow:var(--tw-shadow-colored)}.shadow-indigo-600\/25{--tw-shadow-color:rgba(79,70,229,.25);--tw-shadow:var(--tw-shadow-colored)}.blur{--tw-blur:blur(8px)}.blur,.invert{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.invert{--tw-invert:invert(100%)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-md,.backdrop-blur-sm{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.backdrop-blur-xl{--tw-backdrop-blur:blur(24px)}.backdrop-blur-xl,.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.selection\:bg-indigo-500\/30 ::-moz-selection{background-color:rgba(99,102,241,.3)}.selection\:bg-indigo-500\/30 ::selection{background-color:rgba(99,102,241,.3)}.selection\:text-indigo-200 ::-moz-selection{--tw-text-opacity:1;color:rgb(199 210 254/var(--tw-text-opacity,1))}.selection\:text-indigo-200 ::selection{--tw-text-opacity:1;color:rgb(199 210 254/var(--tw-text-opacity,1))}.selection\:bg-indigo-500\/30::-moz-selection{background-color:rgba(99,102,241,.3)}.selection\:bg-indigo-500\/30::selection{background-color:rgba(99,102,241,.3)}.selection\:text-indigo-200::-moz-selection{--tw-text-opacity:1;color:rgb(199 210 254/var(--tw-text-opacity,1))}.selection\:text-indigo-200::selection{--tw-text-opacity:1;color:rgb(199 210 254/var(--tw-text-opacity,1))}.hover\:border-indigo-500\/30:hover{border-color:rgba(99,102,241,.3)}.hover\:bg-indigo-500:hover{--tw-bg-opacity:1;background-color:rgb(99 102 241/var(--tw-bg-opacity,1))}.hover\:bg-indigo-500\/20:hover{background-color:rgba(99,102,241,.2)}.hover\:bg-indigo-500\/25:hover{background-color:rgba(99,102,241,.25)}.hover\:bg-indigo-500\/30:hover{background-color:rgba(99,102,241,.3)}.hover\:bg-indigo-600:hover{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.hover\:bg-white\/10:hover{background-color:hsla(0,0%,100%,.1)}.hover\:bg-white\/\[0\.04\]:hover{background-color:hsla(0,0%,100%,.04)}.hover\:bg-white\/\[0\.05\]:hover{background-color:hsla(0,0%,100%,.05)}.hover\:bg-white\/\[0\.06\]:hover{background-color:hsla(0,0%,100%,.06)}.hover\:bg-white\/\[0\.08\]:hover{background-color:hsla(0,0%,100%,.08)}.hover\:bg-white\/\[0\.09\]:hover{background-color:hsla(0,0%,100%,.09)}.hover\:bg-white\/\[0\.12\]:hover{background-color:hsla(0,0%,100%,.12)}.hover\:bg-white\/\[0\.14\]:hover{background-color:hsla(0,0%,100%,.14)}.hover\:bg-white\/\[0\.1\]:hover{background-color:hsla(0,0%,100%,.1)}.hover\:from-indigo-500\/25:hover{--tw-gradient-from:rgba(99,102,241,.25) var(--tw-gradient-from-position);--tw-gradient-to:rgba(99,102,241,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.hover\:to-cyan-500\/25:hover{--tw-gradient-to:rgba(6,182,212,.25) var(--tw-gradient-to-position)}.hover\:text-cyan-300:hover{--tw-text-opacity:1;color:rgb(103 232 249/var(--tw-text-opacity,1))}.hover\:text-indigo-200:hover{--tw-text-opacity:1;color:rgb(199 210 254/var(--tw-text-opacity,1))}.hover\:text-slate-100:hover{--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}.hover\:text-slate-200:hover{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.hover\:text-slate-300:hover{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.focus\:border-indigo-500\/60:focus{border-color:rgba(99,102,241,.6)}.focus\:opacity-100:focus{opacity:1}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-indigo-500\/20:focus{--tw-ring-color:rgba(99,102,241,.2)}.group:focus-within .group-focus-within\:text-indigo-400{--tw-text-opacity:1;color:rgb(129 140 248/var(--tw-text-opacity,1))}.group:hover .group-hover\:translate-x-0\.5{--tw-translate-x:0.125rem}.group:hover .group-hover\:scale-105,.group:hover .group-hover\:translate-x-0\.5{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249/var(--tw-text-opacity,1))}.group:hover .group-hover\:text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252/var(--tw-text-opacity,1))}.group:hover .group-hover\:text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.group:hover .group-hover\:opacity-100{opacity:1}@media (min-width:640px){.sm\:inline{display:inline}.sm\:inline-flex{display:inline-flex}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-end{justify-content:flex-end}.sm\:gap-2{gap:.5rem}.sm\:gap-3{gap:.75rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-\[15px\]{font-size:15px}.sm\:text-base{font-size:1rem;line-height:1.5rem}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:items-end{align-items:flex-end}}@media (min-width:1024px){.lg\:sticky{position:sticky}.lg\:inline-flex{display:inline-flex}.lg\:hidden{display:none}.lg\:translate-x-0{--tw-translate-x:0px;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:bg-obsidian-900\/75{background-color:rgba(12,14,22,.75)}}@media (min-width:1280px){.xl\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.xl\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}</style>
+
+  <style>
+    /* カスタムスクロールバーと微細なガラス質感の補助スタイル */
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+    }
+    *::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    *::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    *::-webkit-scrollbar-thumb {
+      background-color: rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+    }
+    *::-webkit-scrollbar-thumb:hover {
+      background-color: rgba(255, 255, 255, 0.28);
+    }
+
+    /* 背景のアンビエントメッシュグラデーション */
+    .ambient-bg {
+      background-color: #07080d;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.14) 0px, transparent 45%),
+        radial-gradient(at 100% 0%, rgba(6, 182, 212, 0.10) 0px, transparent 40%),
+        radial-gradient(at 50% 100%, rgba(139, 92, 246, 0.08) 0px, transparent 50%);
+    }
+
+    /* Googleドライブ埋め込みiframe用スマートダークフィルター */
+    .drive-dark-filter {
+      filter: invert(0.91) hue-rotate(180deg) contrast(0.95) brightness(0.96);
+    }
+
+    /* カードホバー時のボーダー発光エフェクト */
+    .glass-card {
+      background: linear-gradient(180deg, rgba(23, 27, 41, 0.72) 0%, rgba(15, 18, 29, 0.85) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.22s ease,
+                  box-shadow 0.22s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(99, 102, 241, 0.45);
+      box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.65), 0 0 24px -8px rgba(99, 102, 241, 0.25);
+    }
+
+    /* フォルダカードの微細なシアングロー */
+    .folder-card {
+      background: linear-gradient(135deg, rgba(23, 27, 41, 0.78) 0%, rgba(12, 16, 28, 0.9) 100%);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.2s ease,
+                  box-shadow 0.2s ease;
+    }
+    .folder-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(6, 182, 212, 0.45);
+      box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.65), 0 0 20px -8px rgba(6, 182, 212, 0.25);
+    }
+
+    /* ツリーの階層ガイドライン */
+    .tree-children {
+      position: relative;
+    }
+    .tree-children::before {
+      content: "";
+      position: absolute;
+      left: 13px;
+      top: 4px;
+      bottom: 8px;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+
+<body class="ambient-bg text-slate-200 font-sans antialiased min-h-screen selection:bg-indigo-500/30 selection:text-indigo-200 overflow-x-hidden">
+
+  <!-- =========================================================================
+       【メンテナンスエリア】今後の更新は基本的にこの中のデータだけで完結します
+       各資料の folderPath に "親/子" の形式で書くだけでツリーが自動生成されます
+       ========================================================================= -->
+<script type="application/json" id="catalog">{
+  "site": {
+    "title": "NEXUS DOCS",
+    "subtitle": "Drive Docs Kit　/　体験版",
+    "rootDriveFolderId": "",
+    "announcement": "体験版・架空の資料10件　｜　検索欄に「サイト 復旧」→「ここで閲覧」。左のツリーから別の資料も開けます。"
+  },
+  "documents": [
+    {
+      "id": "example-1",
+      "title": "資料の探し方と引き継ぎ",
+      "description": "フォルダ名を知らなくても、目的から検索できます。",
+      "folderPath": "使い方/はじめに",
+      "tags": [
+        "使い方",
+        "引き継ぎ"
+      ],
+      "type": "doc",
+      "owner": "サンプル編集部",
+      "updatedAt": "2026-12-29",
+      "featured": true,
+      "url": "#example-1",
+      "steps": [
+        "左のツリーは保管場所、タグは関連するテーマをたどる入口です。",
+        "検索欄に「サイト 復旧」と入力。カードの「ここで閲覧」を選ぶと、この場所で手順が読めます。",
+        "担当が変わったら、初見の人に目的の手順を探してもらいましょう。"
+      ]
+    },
+    {
+      "id": "example-2",
+      "title": "サイトを前の状態に戻す",
+      "description": "昨日の状態に戻したいとき。公開後に一覧の文字が読めなくなったら。",
+      "folderPath": "サイト運用/復旧手順",
+      "tags": [
+        "復旧",
+        "サイト",
+        "引き継ぎ"
+      ],
+      "type": "doc",
+      "owner": "サンプル編集部",
+      "updatedAt": "2026-12-28",
+      "featured": true,
+      "url": "#example-2",
+      "steps": [
+        "昨夜の変更で、外部の一覧の黒い文字が暗い背景に沈みました。全体を戻すと、その後に書いた記事まで消えてしまいます。",
+        "変更前のプレビューと現在の一覧を比較します。ほかの変更があれば、一覧の背景だけを白に戻します。",
+        "再読み込みして、スマホとパソコンの両方で資料名が読めるか確認します。"
+      ]
+    },
+    {
+      "id": "example-3",
+      "title": "公開前チェックリスト",
+      "description": "スマホ表示とリンクを確認してから公開します。",
+      "folderPath": "サイト運用/公開前",
+      "tags": [
+        "公開",
+        "サイト"
+      ],
+      "type": "sheet",
+      "owner": "サンプル編集部",
+      "updatedAt": "2026-12-27",
+      "featured": false,
+      "url": "#example-3",
+      "steps": [
+        "画面幅による文字の欠けや、リンク先の権限漏れを防ぎます。",
+        "スマホ幅で見出しとボタンを確認し、次に閲覧者の権限でリンクを開きます。",
+        "未確認が残る場合は公開を保留し、確認日を記録します。"
+      ]
+    },
+    {
+      "id": "example-4",
+      "title": "バックアップからの復旧",
+      "description": "保存した資料を誤って削除した場合の確認方法。",
+      "folderPath": "管理・復旧/データ保護",
+      "tags": [
+        "復旧",
+        "バックアップ"
+      ],
+      "type": "pdf",
+      "owner": "サンプル編集部",
+      "updatedAt": "2026-12-26",
+      "featured": false,
+      "url": "#example-4",
+      "steps": [
+        "復元で新しい版を上書きしないためです。",
+        "退避したコピーを別の場所で開き、日時と内容を比べます。",
+        "必要な範囲だけを復元し、原本と索引のリンクが一致するか確認します。"
+      ]
+    },
+    {
+      "id": "example-5",
+      "title": "AIと作る引き継ぎメモ",
+      "description": "作業記録から確認表を作り、原本に戻す方法。",
+      "folderPath": "使い方/AI活用",
+      "tags": [
+        "AI",
+        "引き継ぎ"
+      ],
+      "type": "doc",
+      "owner": "サンプル編集部",
+      "updatedAt": "2026-12-25",
+      "featured": false,
+      "url": "#example-5",
+      "steps": [
+        "人とAIで別々の手順書を持つと、修正のたびに説明がずれます。",
+        "利用を許可されたAIに必要な部分だけを渡し、作業前後の確認点を抽出してもらいます。",
+        "人が原文を照合し、追加する内容を原本に反映します。"
+      ]
+    },
+    {
+      "id": "example-6",
+      "title": "ログインできないとき",
+      "description": "利用アカウントと文書の共有範囲を切り分けます。",
+      "folderPath": "セキュリティ/アカウント",
+      "tags": [
+        "ログイン",
+        "権限"
+      ],
+      "type": "doc",
+      "owner": "サンプル編集部",
+      "updatedAt": "2026-12-24",
+      "featured": false,
+      "url": "#example-6",
+      "steps": [
+        "別のアカウントで開くと、閲覧者でもアクセスできない場合があります。",
+        "表示中のアカウントを確認し、正しいアカウントで原本を開きます。",
+        "解決しなければ管理担当に相談します。一般公開には切り替えません。"
+      ]
+    },
+    {
+      "id": "example-7",
+      "title": "共有範囲の確認方法",
+      "description": "公開範囲を広げる前に、索引と原本を確認します。",
+      "folderPath": "セキュリティ/共有設定",
+      "tags": [
+        "公開",
+        "権限"
+      ],
+      "type": "pdf",
+      "owner": "サンプル編集部",
+      "updatedAt": "2026-12-23",
+      "featured": false,
+      "url": "#example-7",
+      "steps": [
+        "資料名そのものにも内部情報が含まれます。",
+        "サイトの公開先と原本の共有先を一覧にして比較します。",
+        "閲覧対象外の人には両方が見えないことを確かめます。"
+      ]
+    },
+    {
+      "id": "example-8",
+      "title": "担当交代の確認表",
+      "description": "担当が変わったときに確認する項目。",
+      "folderPath": "管理・復旧/担当交代",
+      "tags": [
+        "引き継ぎ",
+        "権限"
+      ],
+      "type": "sheet",
+      "owner": "サンプル編集部",
+      "updatedAt": "2026-12-22",
+      "featured": false,
+      "url": "#example-8",
+      "steps": [
+        "資料を作った人がいなくても仕事を継続するためです。",
+        "新しい担当者に、検索から原本まで開いてもらいます。",
+        "原本の所在と連絡先を確認し、完了日を残します。"
+      ]
+    },
+    {
+      "id": "example-9",
+      "title": "移行当日の進め方",
+      "description": "旧リンクと新しいページを照合します。",
+      "folderPath": "開発・移行/サイト移行",
+      "tags": [
+        "移行",
+        "サイト"
+      ],
+      "type": "slide",
+      "owner": "サンプル編集部",
+      "updatedAt": "2026-12-21",
+      "featured": false,
+      "url": "#example-9",
+      "steps": [
+        "検索や過去の投稿から来た人が迷わないようにします。",
+        "旧URLの一覧を使い、新しい記事に着くか確認します。",
+        "リンク切れを記録し、担当者と次の確認日を決めます。"
+      ]
+    },
+    {
+      "id": "example-10",
+      "title": "原本と索引の違い",
+      "description": "Google ドライブとGoogle サイトの役割を整理します。",
+      "folderPath": "用語・付録/用語集",
+      "tags": [
+        "使い方",
+        "用語"
+      ],
+      "type": "doc",
+      "owner": "サンプル編集部",
+      "updatedAt": "2026-12-20",
+      "featured": false,
+      "url": "#example-10",
+      "steps": [
+        "同じ説明を二重に更新しないためです。",
+        "本文はドライブの原本に書き、サイトには探すための情報を登録します。",
+        "タイトルやリンクを変えたときは、索引も更新します。"
+      ]
+    }
+  ]
+}</script>
 <script>
-'use strict';
-const get=s=>document.querySelector(s), input=get('#q'), results=get('section');
-const make=(tag,text)=>{const node=document.createElement(tag);node.textContent=text;return node};
-const norm=s=>s.normalize('NFKC').toLowerCase();
-const docs=JSON.parse(get('#catalog').textContent);
-let active=null;
-function render(){
- const words=norm(input.value).trim().split(/\s+/);
- results.replaceChildren();
- for(const d of docs){
-  const hay=norm([d.title,d.category,d.summary,...d.tags].join(' '));
-  if((active!==null&&active!==d.category)||!words.every(w=>hay.includes(w)))continue;
-  const card=make('article',''), row=make('div',''); row.className='row';
-  row.append(make('small',d.tags.map(t=>'#'+t).join('　')));
-  if(/^https:\/\/(docs|drive)\.google\.com\/[a-zA-Z0-9_/?=&.%#-]+$/.test(d.url)){
-   const link=make('a','資料を開く ↗');link.href=d.url;link.target='_blank';link.rel='noopener noreferrer';
-   link.setAttribute('aria-label',d.title+'を新しいタブで開く');row.append(link);
-  }else row.append(make('small',d.url?'URLを確認':'サンプル'));
-  card.append(make('b',d.category),make('h2',d.title),make('p',d.summary),row);results.append(card);
- }
- get('[role=status]').textContent=results.childElementCount+' 件'+(results.childElementCount?'':'　検索語を減らすか、分類を「すべて」に戻してください。');
+const {site:SITE_CONFIG,documents:INITIAL_DOCUMENTS}=JSON.parse(document.getElementById("catalog").textContent);const DEMO=!SITE_CONFIG.rootDriveFolderId;
+
+  </script>
+
+  <!-- =========================================================================
+       メインアプリケーションレイアウト（ツリー ＋ カード ＋ 直接ビューワー）
+       ========================================================================= -->
+  <div id="app" class="flex min-h-screen w-full relative">
+
+    <!-- モバイル用サイドバー背景オーバーレイ -->
+    <div id="mobile-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 hidden lg:hidden transition-opacity" onclick="toggleMobileSidebar(false)"></div>
+
+    <!-- 左サイドバー：ツリーエクスプローラー -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-80 shrink-0 bg-obsidian-900/95 lg:bg-obsidian-900/75 backdrop-blur-xl border-r border-white/[0.08] flex flex-col transform -translate-x-full lg:translate-x-0 transition-all duration-300 ease-out">
+      <!-- ブランドヘッダー -->
+      <div class="px-4 py-4 flex items-center justify-between border-b border-white/[0.06]">
+        <button onclick="selectRootAll()" class="flex items-center gap-3 min-w-0 text-left group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-500 p-[1px] shadow-lg shadow-indigo-500/25 shrink-0">
+            <div class="w-full h-full bg-obsidian-950 rounded-[11px] flex items-center justify-center">
+              <svg class="w-4 h-4 text-indigo-400 group-hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+              </svg>
+            </div>
+          </div>
+          <div class="truncate">
+            <h1 id="brand-title" class="text-sm font-bold tracking-wider text-white truncate">NEXUS DOCS</h1>
+            <p id="brand-subtitle" class="text-[11px] text-slate-400 truncate">Tree & Card Hub</p>
+          </div>
+        </button>
+        <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10" aria-label="メニューを閉じる">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- モード切替（ハイブリッドツリー vs Googleドライブ直結） -->
+      <div class="px-3.5 pt-3.5 pb-2">
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-obsidian-950/85 border border-white/[0.06]">
+          <button id="mode-btn-hub" onclick="switchWorkspaceMode('hub')" class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-semibold transition-all">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h14"/></svg>
+            <span>ツリー＋カード</span>
+          </button>
+          <button id="mode-btn-drive" onclick="switchWorkspaceMode('drive')" class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-semibold transition-all">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+            <span>Drive直結</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- クイックアクセス（すべて / ピン留め） -->
+      <div class="px-3 pb-2 space-y-1">
+        <button id="quick-btn-all" onclick="selectQuickScope('all')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            <span>すべての資料</span>
+          </span>
+          <span id="badge-all-count" class="px-2 py-0.5 rounded-md font-mono text-[10px]">0</span>
+        </button>
+
+        <button id="quick-btn-pinned" onclick="selectQuickScope('pinned')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+            <span>ピン留め済み</span>
+          </span>
+          <span id="badge-pinned-count" class="px-2 py-0.5 rounded-md font-mono text-[10px]">0</span>
+        </button>
+      </div>
+
+      <!-- ツリーエクスプローラー本体（フォルダ＆ファイル直クリック対応） -->
+      <div class="flex-1 overflow-y-auto px-3 py-2 border-t border-white/[0.06] space-y-5">
+        <div>
+          <div class="px-2 mb-2 flex items-center justify-between">
+            <p class="text-[10px] font-semibold uppercase tracking-widest text-slate-500">Explorer Tree</p>
+            <div class="flex items-center gap-1">
+              <button onclick="expandAllTree()" class="px-1.5 py-0.5 rounded text-[10px] text-slate-400 hover:text-white hover:bg-white/[0.08] transition-colors" title="すべて展開">展開</button>
+              <button onclick="collapseAllTree()" class="px-1.5 py-0.5 rounded text-[10px] text-slate-400 hover:text-white hover:bg-white/[0.08] transition-colors" title="すべて折りたたむ">折畳</button>
+            </div>
+          </div>
+
+          <!-- 動的ツリーコンテナ -->
+          <nav id="tree-nav" class="space-y-0.5 select-none"></nav>
+        </div>
+
+        <!-- ファイルタイプ絞り込み -->
+        <div class="pt-2 border-t border-white/[0.05]">
+          <p class="px-2 mb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-500">File Type</p>
+          <div id="type-filter-list" class="px-1 flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- 最近開いたドキュメント -->
+        <div id="recent-section" class="hidden pt-2 border-t border-white/[0.05]">
+          <div class="px-2 mb-2 flex items-center justify-between">
+            <p class="text-[10px] font-semibold uppercase tracking-widest text-slate-500">Recent</p>
+            <button onclick="clearRecent()" class="text-[10px] text-slate-500 hover:text-slate-300 transition-colors">履歴消去</button>
+          </div>
+          <div id="recent-list" class="space-y-0.5"></div>
+        </div>
+      </div>
+
+      <!-- サイドバー下部：メインフォルダ直リンク & 管理ボタン -->
+      <div class="p-3.5 border-t border-white/[0.06] space-y-2 bg-obsidian-950/40">
+        <a id="sidebar-drive-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-gradient-to-r from-indigo-500/15 to-cyan-500/15 hover:from-indigo-500/25 hover:to-cyan-500/25 border border-indigo-500/30 text-xs font-medium text-indigo-200 transition-all group">
+          <span class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            Google Driveで開く
+          </span>
+          <svg class="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+
+        
+      </div>
+    </aside>
+
+    <!-- メインコンテンツエリア -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- トップヘッダー（ツリー開閉・検索バー・追加アクション） -->
+      <header class="sticky top-0 z-30 bg-obsidian-950/85 backdrop-blur-xl border-b border-white/[0.06] px-4 sm:px-6 py-3">
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <!-- モバイルメニューボタン -->
+          <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-slate-300 hover:text-white shrink-0" aria-label="ツリーを開く">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+
+          <!-- デスクトップ用ツリー折りたたみボタン（閲覧時のワイド表示に便利） -->
+          <button id="desktop-sidebar-toggle" onclick="toggleDesktopSidebar()" class="hidden lg:inline-flex p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-slate-300 hover:text-white shrink-0 transition-colors" title="左ツリーを開閉する" aria-label="左ツリーを開閉する">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h16"/></svg>
+          </button>
+
+          <!-- インスタント検索ボックス -->
+          <div class="relative flex-1 min-w-0 max-w-2xl group">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+              <svg class="w-4 h-4 text-slate-400 group-focus-within:text-indigo-400 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+            <input
+              id="search-input"
+              type="text"
+placeholder="資料名・キーワードで検索" aria-label="資料名・キーワードで検索"
+              autocomplete="off"
+              class="w-full pl-10 pr-20 py-2 rounded-xl bg-obsidian-900/90 border border-white/[0.09] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500/60 focus:ring-2 focus:ring-indigo-500/20 transition-all"
+            />
+            <div class="absolute inset-y-0 right-2.5 flex items-center gap-1.5">
+              <button id="search-clear-btn" onclick="clearSearch()" class="hidden p-1 rounded-md text-slate-400 hover:text-white hover:bg-white/10" aria-label="検索をクリア">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              </button>
+              <kbd class="hidden sm:inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/[0.08] font-mono text-[10px] text-slate-400">
+                Ctrl K
+              </kbd>
+            </div>
+          </div>
+
+<style>
+#reader-iframe,#drive-embed-iframe{background:#fff!important;color-scheme:light!important;filter:none!important;opacity:1!important}
+#reader-dark-btn,#drive-dark-toggle{display:none!important}
+#reader-title,#current-folder-title{white-space:normal;overflow-wrap:anywhere;line-height:1.55}
+#view-reader>div>div:first-child{flex-wrap:wrap}
+#view-reader .lg\:flex-row{flex-wrap:wrap}
+#view-reader .lg\:flex-row>div:first-child{flex:1 1 auto}
+#view-reader .lg\:flex-row>div:last-child{max-width:100%}
+#reader-info-strip{color:#d8dfef}
+#search-input{color:#fff;background:#151b2b;border-color:#46536b;min-height:42px}
+#search-input::placeholder{color:#afbed4}
+.text-slate-500,.text-slate-600{color:#a9b8d0!important}
+.text-slate-400{color:#bdc9dc!important}
+#nx-nav,#nx-fast{display:flex;flex-wrap:wrap;gap:8px}
+#nx-nav button,#nx-fast button{color:#dbe6fa;border:1px solid #414b65;border-radius:22px;padding:9px 14px;background:#151c2b;min-height:40px;font-size:13px}
+#nx-nav button[aria-pressed=true],#nx-nav button:hover,#nx-fast button:hover{color:#fff;background:#4338ca;border-color:#918bf6}
+#nx-nav small{margin-left:7px;color:#d7def7}
+#nx-fast button{border-radius:10px;background:#172639;color:#bdece9;border-color:#31495a}
+#nx-fast{margin-bottom:15px}
+#nx-fast button:first-child{background:#193445}
+#view-hub:has(#nx-nav) #subfolders-section{display:none}
+#documents-container article{background:#121722;border-color:#303952}
+#documents-container article:hover{background:#1a2132;border-color:#818cf8}
+#documents-container .line-clamp-2{display:block;white-space:normal;overflow-wrap:anywhere}
+#documents-container .text-xs{font-size:13px;line-height:1.65}
+#view-hub button:focus-visible,#documents-container article:focus-visible{outline:3px solid #85c5ff;outline-offset:2px}
+@media(max-width:640px){#search-input{font-size:14px;padding-right:30px}#nx-nav button,#nx-fast button{padding:8px 11px}#nx-fast,#nx-nav{gap:6px}#view-hub{padding:14px}#announcement-bar{display:none!important}}
+</style>
+          <div class="flex items-center gap-2 shrink-0 ml-auto">
+            
+          </div>
+        </div>
+      </header>
+
+      <!-- お知らせバナー -->
+      <div id="announcement-bar" class="hidden border-b border-indigo-500/20 bg-indigo-500/[0.07] px-4 sm:px-6 py-1.5">
+        <div class="flex items-center justify-between gap-3 text-xs text-indigo-200/90">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="inline-flex h-2 w-2 rounded-full bg-cyan-400 animate-pulse shrink-0"></span>
+            <p id="announcement-text" class="truncate"></p>
+          </div>
+          <button onclick="document.getElementById('announcement-bar').classList.add('hidden')" class="text-indigo-300/70 hover:text-white p-1 shrink-0" aria-label="閉じる">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- パンくずリストバー（現在の階層＆閲覧中ドキュメントを常時可視化） -->
+      <div id="breadcrumb-bar" class="px-4 sm:px-6 py-2.5 border-b border-white/[0.06] bg-obsidian-950/50 flex items-center justify-between gap-3 overflow-x-auto">
+        <nav id="breadcrumb-nav" class="flex items-center gap-1.5 text-xs whitespace-nowrap"></nav>
+        <div id="breadcrumb-actions" class="flex items-center gap-2 shrink-0"></div>
+      </div>
+
+      <!-- =================================================================
+           VIEW 1: ツリー＋カード ハイブリッド一覧（フォルダカード＆資料カード）
+           ================================================================= -->
+      <main id="view-hub" class="flex-1 px-4 sm:px-6 py-5">
+        <div class="max-w-7xl mx-auto space-y-6">
+<section aria-label="資料の探し方"><nav id="nx-fast" aria-label="よく使う資料"></nav><nav id="nx-nav" aria-label="目的別"></nav></section>
+          <!-- 現在の階層ヘッダー & ツールバー -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2.5">
+                <h2 id="current-folder-title" class="text-xl sm:text-2xl font-bold text-white tracking-tight truncate">すべての資料</h2>
+                <span aria-live="polite" id="result-count-pill" class="px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/[0.08] font-mono text-[11px] text-slate-300 shrink-0">0件</span>
+              </div>
+              <p id="current-folder-desc" class="text-xs text-slate-400 mt-1">左のツリーまたは下のカードをクリックすると、そのまま画面内でドキュメントを閲覧できます。</p>
+            </div>
+
+            <!-- 表示コントロール群 -->
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <!-- 配下フォルダ含有トグル -->
+              <button id="nested-toggle-btn" onclick="toggleIncludeNested()" class="px-3 py-2 rounded-xl border text-xs font-medium flex items-center gap-1.5 transition-all" title="サブフォルダ内の資料もまとめて表示するか切り替えます">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"/></svg>
+                <span id="nested-toggle-label">配下も表示</span>
+              </button>
+
+              <!-- ソート選択 -->
+              <div class="relative">
+                <select id="sort-select" onchange="setSort(this.value)" class="appearance-none pl-3 pr-8 py-2 rounded-xl bg-obsidian-900 border border-white/[0.08] text-xs font-medium text-slate-300 focus:outline-none focus:border-indigo-500/60 cursor-pointer">
+                  <option value="featured">おすすめ・更新順</option>
+                  <option value="newest">更新日が新しい順</option>
+                  <option value="title">タイトル順 (A-Z)</option>
+                </select>
+                <svg class="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </div>
+
+              <!-- グリッド / リスト切替 -->
+              <div class="flex items-center p-1 rounded-xl bg-obsidian-900 border border-white/[0.08]">
+                <button id="layout-grid-btn" onclick="setLayout('grid')" class="p-1.5 rounded-lg transition-colors" title="グリッド表示" aria-label="グリッド表示">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                </button>
+                <button id="layout-list-btn" onclick="setLayout('list')" class="p-1.5 rounded-lg transition-colors" title="リスト表示" aria-label="リスト表示">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- アクティブフィルタチップ -->
+          <div id="active-filters" class="hidden flex items-center flex-wrap gap-1.5"></div>
+
+          <!-- サブフォルダカード群（ツリーと連動してドリルダウン可能） -->
+          <section id="subfolders-section" class="hidden space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-[11px] font-semibold uppercase tracking-widest text-slate-400 flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+                <span>Folders</span>
+              </h3>
+            </div>
+            <div id="subfolders-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3"></div>
+          </section>
+
+          <!-- ドキュメントカード群 -->
+          <section class="space-y-2.5">
+            <div id="docs-section-header" class="flex items-center justify-between">
+              <h3 class="text-[11px] font-semibold uppercase tracking-widest text-slate-400 flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <span>Documents</span>
+              </h3>
+            </div>
+            <div id="documents-container"></div>
+          </section>
+
+          <!-- 0件時のエンプティステート -->
+          <div id="empty-state" class="hidden py-16 px-6 text-center rounded-2xl border border-dashed border-white/[0.1] bg-obsidian-900/40">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-slate-400">
+              <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h3 class="text-base font-semibold text-white">条件に一致するドキュメントがありません</h3>
+            <p class="text-xs text-slate-400 mt-1.5 max-w-md mx-auto">検索キーワードを変えるか、フィルタをリセットしてみてください。「Drive直結」モードからフォルダ内を直接探すこともできます。</p>
+            <div class="mt-5 flex items-center justify-center gap-2.5">
+              <button onclick="resetAllFilters()" class="px-4 py-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] text-xs font-semibold text-white transition-colors">フィルタをリセット</button>
+              <button onclick="switchWorkspaceMode('drive')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition-colors">Drive直結モードへ</button>
+            </div>
+          </div>
+
+        </div>
+      </main>
+
+      <!-- =================================================================
+           VIEW 2: インライン直接ドキュメントビューワー（ツリー横に即座に展開）
+           ================================================================= -->
+      <main id="view-reader" class="hidden flex-1 flex flex-col px-4 sm:px-6 py-4 gap-3.5 animate-fade-in">
+        <!-- ドキュメント操作ヘッダー -->
+        <div class="rounded-2xl bg-obsidian-900/90 border border-white/[0.09] p-3.5 sm:px-5 flex flex-col gap-3">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <!-- 左：戻る＆タイトル情報 -->
+            <div class="flex items-center gap-3 min-w-0">
+              <button onclick="closeDirectViewer()" class="p-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.12] border border-white/[0.08] text-slate-300 hover:text-white transition-colors shrink-0" title="カード一覧へ戻る">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+              </button>
+              <div id="reader-icon" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"></div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <h2 id="reader-title" class="text-sm sm:text-base font-bold text-white truncate"></h2>
+                  <span id="reader-type-badge" class="px-2 py-0.5 rounded-md border font-mono text-[10px] shrink-0"></span>
+                </div>
+                <div class="flex items-center flex-wrap gap-x-2 gap-y-0.5 text-[11px] text-slate-400 mt-0.5">
+                  <span id="reader-meta-owner"></span>
+                  <span>•</span>
+                  <span id="reader-meta-date" class="font-mono"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 右：ダイレクト操作ボタン -->
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
+              <button id="reader-dark-btn" onclick="toggleReaderDarkFilter()" class="px-2.5 py-2 rounded-xl border text-xs font-medium flex items-center gap-1.5 transition-all" title="白い資料をダーク調に反転表示します">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                <span class="hidden sm:inline">ダーク適応</span>
+              </button>
+
+              <button id="reader-pin-btn" onclick="togglePinFromReader()" class="p-2 rounded-xl border transition-colors" title="ピン留め">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+              </button>
+
+              <button onclick="copyReaderUrl()" class="px-3 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] text-xs font-medium text-slate-200 flex items-center gap-1.5 transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                <span class="hidden sm:inline">コピー</span>
+              </button>
+
+              <a id="reader-open-btn" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white shadow-lg shadow-indigo-600/25 flex items-center gap-1.5 transition-all">
+                <span>別タブで直接開く</span>
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- 説明＆タグ行 -->
+          <div id="reader-info-strip" class="pt-2.5 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-2">
+            <p id="reader-desc" class="text-xs text-slate-300 leading-relaxed"></p>
+            <div id="reader-tags" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- 埋め込みビューワー本体 -->
+        <div class="relative flex-1 min-h-[70vh] rounded-2xl overflow-hidden border border-white/[0.1] bg-obsidian-950 shadow-2xl">
+          <div id="reader-loader" class="absolute inset-0 flex flex-col items-center justify-center bg-obsidian-950/95 z-10 pointer-events-none transition-opacity duration-300">
+            <div class="w-8 h-8 border-2 border-indigo-500/30 border-t-indigo-400 rounded-full animate-spin mb-3"></div>
+            <p class="text-xs text-slate-400">ドキュメントを読み込んでいます...</p>
+          </div>
+          <iframe
+            id="reader-iframe" referrerpolicy="no-referrer"
+            title="Direct Document Viewer"
+            class="w-full h-full min-h-[70vh] border-0 transition-all duration-300"
+            onload="document.getElementById('reader-loader').classList.add('opacity-0')"
+          ></iframe>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 px-1">
+          <span>左のツリーから別の資料をクリックすると、このまま瞬時に切り替えて閲覧できます。</span>
+          <span>表示されない場合は右上の「別タブで直接開く」をご利用ください。</span>
+        </div>
+      </main>
+
+      <!-- =================================================================
+           VIEW 3: Google Drive フォルダ直結ライブビュー
+           ================================================================= -->
+      <main id="view-drive" class="hidden flex-1 flex flex-col px-4 sm:px-6 py-4">
+        <div class="max-w-7xl w-full mx-auto flex-1 flex flex-col gap-4">
+          <!-- Driveビュー制御バー -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-obsidian-900/80 border border-white/[0.08]">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+              </div>
+              <div class="min-w-0">
+                <h2 class="text-sm font-bold text-white flex items-center gap-2">
+                  <span>Google Drive ライブフォルダ</span>
+                  <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 text-[10px] font-mono">SYNC</span>
+                </h2>
+                <p class="text-[11px] text-slate-400 truncate font-mono" id="drive-folder-id-label"></p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex items-center p-1 rounded-xl bg-obsidian-950 border border-white/[0.08]">
+                <button id="drive-mode-list" onclick="setDriveEmbedStyle('list')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">リスト</button>
+                <button id="drive-mode-grid" onclick="setDriveEmbedStyle('grid')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">グリッド</button>
+              </div>
+
+              <button id="drive-dark-toggle" onclick="toggleDriveDarkFilter()" class="px-3 py-2 rounded-xl border text-xs font-medium flex items-center gap-1.5 transition-all" title="白いGoogleドライブ画面をダーク調に変換します">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                <span>ダーク適応</span>
+              </button>
+
+              <button onclick="reloadDriveIframe()" class="p-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] text-slate-300 hover:text-white transition-colors" title="再読み込み">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              </button>
+
+              <a id="drive-external-btn" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                <span>別タブで開く</span>
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- 埋め込みiframeコンテナ -->
+          <div class="relative flex-1 min-h-[68vh] rounded-2xl overflow-hidden border border-white/[0.1] bg-obsidian-950 shadow-2xl">
+            <div id="drive-loading" class="absolute inset-0 flex flex-col items-center justify-center bg-obsidian-950/90 z-10 pointer-events-none transition-opacity duration-300">
+              <div class="w-8 h-8 border-2 border-indigo-500/30 border-t-indigo-400 rounded-full animate-spin mb-3"></div>
+              <p class="text-xs text-slate-400">Google Drive フォルダを読み込んでいます...</p>
+            </div>
+            <iframe
+              id="drive-embed-iframe"
+              title="Google Drive Folder View"
+              class="w-full h-full min-h-[68vh] border-0 transition-all duration-300"
+              onload="document.getElementById('drive-loading').classList.add('opacity-0')"
+            ></iframe>
+          </div>
+
+          <p class="text-[11px] text-slate-500 text-center">
+            ※ フォルダ内容が表示されない場合は、Googleドライブ側でフォルダの共有設定が「リンクを知っている全員（閲覧者）」または所属組織内閲覧可能になっているか確認してください。
+          </p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       GUI データ管理 & メンテナンスモーダル
+       ========================================================================= -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- =========================================================================
+       アプリケーションロジック（ツリー構築 ＋ カードハイブリッド ＋ 直接ビューワー）
+       ========================================================================= -->
+  <script>
+    /**
+     * ファイル種別ごとのビジュアル設定（色・ラベル・SVGアイコン）
+     */
+    const TYPE_META = {
+      folder: {
+        label: "Folder",
+        dotColor: "text-cyan-400",
+        badgeClass: "bg-cyan-500/15 text-cyan-300 border-cyan-500/25",
+        iconBg: "bg-cyan-500/15 text-cyan-400 border border-cyan-500/25",
+        svg: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>`,
+        miniSvg: `<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>`
+      },
+      doc: {
+        label: "Docs",
+        dotColor: "text-blue-400",
+        badgeClass: "bg-blue-500/15 text-blue-300 border-blue-500/25",
+        iconBg: "bg-blue-500/15 text-blue-400 border border-blue-500/25",
+        svg: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>`,
+        miniSvg: `<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>`
+      },
+      sheet: {
+        label: "Sheets",
+        dotColor: "text-emerald-400",
+        badgeClass: "bg-emerald-500/15 text-emerald-300 border-emerald-500/25",
+        iconBg: "bg-emerald-500/15 text-emerald-400 border border-emerald-500/25",
+        svg: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>`,
+        miniSvg: `<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>`
+      },
+      slide: {
+        label: "Slides",
+        dotColor: "text-amber-400",
+        badgeClass: "bg-amber-500/15 text-amber-300 border-amber-500/25",
+        iconBg: "bg-amber-500/15 text-amber-400 border border-amber-500/25",
+        svg: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>`,
+        miniSvg: `<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>`
+      },
+      pdf: {
+        label: "PDF",
+        dotColor: "text-rose-400",
+        badgeClass: "bg-rose-500/15 text-rose-300 border-rose-500/25",
+        iconBg: "bg-rose-500/15 text-rose-400 border border-rose-500/25",
+        svg: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>`,
+        miniSvg: `<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>`
+      },
+      link: {
+        label: "Link",
+        dotColor: "text-violet-400",
+        badgeClass: "bg-violet-500/15 text-violet-300 border-violet-500/25",
+        iconBg: "bg-violet-500/15 text-violet-400 border border-violet-500/25",
+        svg: `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>`,
+        miniSvg: `<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>`
+      }
+    };
+
+    /**
+     * 安全なローカルストレージラッパー
+     */
+    const SafeStorage = {
+      get(key, fallback) {
+        try {
+          const val = localStorage.getItem(key);
+          return val ? JSON.parse(val) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      },
+      set(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {
+          // iframe制約時は無視
+        }
+      }
+    };
+
+    /**
+     * アプリケーション状態
+     */
+    const state = {
+      documents: [],
+      workspaceMode: "hub",         // "hub" | "reader" | "drive"
+      quickScope: "all",            // "all" | "pinned" | "folder"
+      activePath: "",               // 現在選択中のツリーフォルダパス ("" = Root)
+      includeNestedDocs: true,      // 配下サブフォルダの資料も一覧に含めるか
+      expandedPaths: new Set(),     // ツリーで展開中のフォルダパス集合
+      activeDocId: null,            // インライン閲覧中のドキュメントID
+      activeType: "all",
+      activeTag: "",
+      searchQuery: "",
+      sortBy: "featured",
+      layout: "grid",               // "grid" | "list"
+pinnedIds:SafeStorage.get("kit2_pinned",[]).filter(id=>id!=="doc-root-folder"),
+      recentIds: SafeStorage.get("kit2_recent", []),
+      driveEmbedStyle: "list",
+driveDarkMode:false,
+      readerDarkMode: false,
+      driveIframeLoaded: false,
+      desktopSidebarCollapsed: false
+    };
+
+    // =========================================================================
+    // 初期化処理
+    // =========================================================================
+    async function initApp() {
+      document.getElementById("brand-title").textContent = SITE_CONFIG.title;
+      document.getElementById("brand-subtitle").textContent = SITE_CONFIG.subtitle;
+
+      const rootFolderUrl = DEMO?"https://github.com/artemislog/drive-docs-kit":`https://drive.google.com/drive/folders/${SITE_CONFIG.rootDriveFolderId}`;
+      document.getElementById("sidebar-drive-link").href = rootFolderUrl;
+if(DEMO){
+document.getElementById("sidebar-drive-link").textContent="GitHub でソースを入手 ↗";
+document.getElementById("drive-external-btn").textContent="GitHub ↗";
+document.getElementById("mode-btn-drive").textContent="Drive 見本";
+const a=document.createElement("a");a.textContent="作り方 ↗";a.href="https://artemislog.net/drive-docs-kit/";a.style.cssText="white-space:nowrap;background:#4f46e5;color:white;border-radius:10px;padding:10px 13px;font-size:13px";document.querySelector("#search-input").parentElement.parentElement.append(a);
 }
-for(const c of [null,...new Set(docs.map(d=>d.category))]){
- const btn=make('button',c??'すべて');btn.setAttribute('aria-pressed',String(c===active));
- btn.onclick=()=>{active=c;for(const b of get('nav').children)b.setAttribute('aria-pressed',String(b===btn));render()};
- get('nav').append(btn);
+      document.getElementById("drive-external-btn").href = rootFolderUrl;
+      document.getElementById("drive-folder-id-label").textContent = DEMO?"架空の資料・Driveには接続しません":`Folder ID: ${SITE_CONFIG.rootDriveFolderId}`;
+
+      if (SITE_CONFIG.announcement) {
+        document.getElementById("announcement-text").textContent = SITE_CONFIG.announcement;
+        document.getElementById("announcement-bar").classList.remove("hidden");
+      }
+
+      await loadDocuments();
+
+      // 初回ロード時は全フォルダを展開して全体像をすぐ見渡せるようにする
+state.expandedPaths=new Set(DEMO?["サイト運用","サイト運用/復旧手順"]:[]);
+
+      setupEventListeners();
+      renderAll();
+    }
+
+    /**
+     * パス文字列の正規化
+     */
+    function normalizePath(path) {
+      return String(path || "")
+        .trim()
+        .replace(/^\/+|\/+$/g, "")
+        .replace(/\/{2,}/g, "/");
+    }
+
+    /**
+     * ドキュメント読込（外部CSVオプション対応 + 旧データ互換）
+     */
+async function loadDocuments(){
+const raw=INITIAL_DOCUMENTS;
+      state.documents = raw.map(d => ({
+        ...d,
+        folderPath: normalizePath(d.folderPath ?? d.category ?? "")
+      }));
+    }
+    function setupEventListeners() {
+      const searchInput = document.getElementById("search-input");
+      searchInput.addEventListener("input", (e) => {
+state.searchQuery=e.target.value;
+
+document.getElementById('view-hub').scrollTop=0;
+        document.getElementById("search-clear-btn").classList.toggle("hidden", !state.searchQuery);
+        // 検索入力が始まったら自動的にカード一覧ビューへ遷移してヒット結果を見せる
+        if (state.searchQuery.trim() && state.workspaceMode !== "hub") {
+          state.workspaceMode = "hub";
+          state.activeDocId = null;
+          updateWorkspaceModeUI();
+        }
+        renderAll();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        const isTyping = ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName);
+
+        if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") || (!isTyping && e.key === "/")) {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+        if (e.key === "Escape") {
+          
+          toggleMobileSidebar(false);
+        }
+      });
+    }
+
+    // =========================================================================
+    // ツリーデータ構造の自動生成エンジン
+    // =========================================================================
+    function buildFolderTree(docs) {
+      const root = {
+        name: "Root",
+        fullPath: "",
+        children: new Map(),
+        directDocs: [],
+        totalDocCount: 0
+      };
+
+      docs.forEach(doc => {
+        const cleanPath = normalizePath(doc.folderPath);
+        if (!cleanPath) {
+          root.directDocs.push(doc);
+          return;
+        }
+
+        const segments = cleanPath.split("/");
+        let current = root;
+        let runningPath = "";
+
+        segments.forEach(seg => {
+          runningPath = runningPath ? `${runningPath}/${seg}` : seg;
+          if (!current.children.has(seg)) {
+            current.children.set(seg, {
+              name: seg,
+              fullPath: runningPath,
+              children: new Map(),
+              directDocs: [],
+              totalDocCount: 0
+            });
+          }
+          current = current.children.get(seg);
+        });
+
+        current.directDocs.push(doc);
+      });
+
+      // 配下のドキュメント総数を再帰集計
+      function computeCount(node) {
+        let count = node.directDocs.length;
+        node.children.forEach(child => {
+          count += computeCount(child);
+        });
+        node.totalDocCount = count;
+        return count;
+      }
+      computeCount(root);
+
+      return root;
+    }
+
+    function findTreeNode(root, targetPath) {
+      const clean = normalizePath(targetPath);
+      if (!clean) return root;
+      const segments = clean.split("/");
+      let current = root;
+      for (const seg of segments) {
+        if (!current.children.has(seg)) return root;
+        current = current.children.get(seg);
+      }
+      return current;
+    }
+
+    function collectAllFolderPaths() {
+      const paths = new Set();
+      state.documents.forEach(doc => {
+        const clean = normalizePath(doc.folderPath);
+        if (!clean) return;
+        let acc = "";
+        clean.split("/").forEach(seg => {
+          acc = acc ? `${acc}/${seg}` : seg;
+          paths.add(acc);
+        });
+      });
+      return Array.from(paths).sort((a, b) => a.localeCompare(b, "ja", { numeric: true }));
+    }
+
+    // =========================================================================
+    // Google Drive URL インテリジェント解析
+    // =========================================================================
+    function detectTypeFromUrl(url) {
+      if (!url) return "link";
+      const u = url.toLowerCase();
+      if (u.includes("/folders/")) return "folder";
+      if (u.includes("docs.google.com/document")) return "doc";
+      if (u.includes("docs.google.com/spreadsheets")) return "sheet";
+      if (u.includes("docs.google.com/presentation")) return "slide";
+      if (u.includes(".pdf") || u.includes("drive.google.com/file")) return "pdf";
+      return "link";
+    }
+
+    function buildEmbedPreviewUrl(url) {
+      if (!url) return "";
+
+      const folderMatch = url.match(/\/folders\/([a-zA-Z0-9_-]+)/);
+      if (folderMatch) {
+        return `https://drive.google.com/embeddedfolderview?id=${folderMatch[1]}#list`;
+      }
+
+      const docsMatch = url.match(/docs\.google\.com\/(document|spreadsheets|presentation)\/d\/([a-zA-Z0-9_-]+)/);
+      if (docsMatch) {
+        return `https://docs.google.com/${docsMatch[1]}/d/${docsMatch[2]}/preview`;
+      }
+
+      const fileMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (fileMatch) {
+        return `https://drive.google.com/file/d/${fileMatch[1]}/preview`;
+      }
+
+      return url;
+    }
+
+    // =========================================================================
+    // レンダリング関数群
+function shortcuts(){
+ const fast=document.getElementById("nx-fast"),nav=document.getElementById("nx-nav");fast.replaceChildren();nav.replaceChildren();
+ function button(parent,text,cb){const b=document.createElement('button');b.textContent=text;b.onclick=cb;parent.append(b);return b}
+for(const [i,title] of (DEMO?[[0,"初めての方"],[5,"ログインの問題"],[1,"運用・復旧"],[4,"AIで引き継ぎ"]]:INITIAL_DOCUMENTS.slice(0,4).map((d,i)=>[i,d.title]))){
+ const d=INITIAL_DOCUMENTS[i];if(d&&state.documents.some(t=>t.id===d.id))button(fast,title+"　↗",()=>openDirectViewer(d.id))}
+ const paths=[...new Set(state.documents.map(x=>x.folderPath.split('/')[0]).filter(Boolean))];
+ for(const k of ["",...paths]){let n=state.documents.filter(x=>!k||x.folderPath.split('/')[0]===k).length;
+ const b=button(nav,k||"すべて",()=>{state.quickScope=k?"folder":"all";state.activePath=k;state.includeNestedDocs=true;state.activeTag="";state.activeType="all";renderAll()});
+ let num=document.createElement("small");num.textContent=n;b.append(num);b.setAttribute("aria-pressed",String(state.quickScope!=="pinned"&&state.activePath===k))}
 }
-input.oninput=render;render();
-</script></html>
+
+    function renderAll() {
+      updateWorkspaceModeUI();
+      renderQuickButtons();
+      renderExplorerTree();
+      renderTypeFilters();
+      renderRecentList();
+      renderBreadcrumbs();
+      
+
+      if (state.workspaceMode === "hub") {
+shortcuts();renderHubControls();
+        renderActiveFilters();
+        renderHybridContent();
+      }
+    }
+
+    function renderQuickButtons() {
+      const allBtn = document.getElementById("quick-btn-all");
+      const pinBtn = document.getElementById("quick-btn-pinned");
+      const pinnedCount = state.documents.filter(d => state.pinnedIds.includes(d.id)).length;
+
+      document.getElementById("badge-all-count").textContent = state.documents.length;
+      document.getElementById("badge-pinned-count").textContent = pinnedCount;
+
+      const isAllActive = state.workspaceMode === "hub" && state.quickScope === "all" && !state.activePath;
+      const isPinActive = state.workspaceMode === "hub" && state.quickScope === "pinned";
+
+      allBtn.className = `w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all ${
+        isAllActive
+          ? "bg-indigo-500/15 text-white border border-indigo-500/30"
+          : "text-slate-400 hover:text-white hover:bg-white/[0.04] border border-transparent"
+      }`;
+      document.getElementById("badge-all-count").className = `px-2 py-0.5 rounded-md font-mono text-[10px] ${
+        isAllActive ? "bg-indigo-500/25 text-indigo-200" : "bg-white/[0.05] text-slate-500"
+      }`;
+
+      pinBtn.className = `w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all ${
+        isPinActive
+          ? "bg-amber-500/15 text-amber-100 border border-amber-500/30"
+          : "text-slate-400 hover:text-white hover:bg-white/[0.04] border border-transparent"
+      }`;
+      document.getElementById("badge-pinned-count").className = `px-2 py-0.5 rounded-md font-mono text-[10px] ${
+        isPinActive ? "bg-amber-500/25 text-amber-200" : "bg-white/[0.05] text-slate-500"
+      }`;
+    }
+
+    /**
+     * 左サイドバー：階層ツリー（フォルダ ＋ 直クリック可能なファイル葉ノード）描画
+     */
+    function renderExplorerTree() {
+      const container = document.getElementById("tree-nav");
+      const tree = buildFolderTree(state.documents);
+
+      let html = "";
+
+      // ルート直下のドキュメントをまず表示
+      const rootDocs = [...tree.directDocs].sort((a, b) => a.title.localeCompare(b.title, "ja"));
+      rootDocs.forEach(doc => {
+        html += buildTreeDocLeafHtml(doc);
+      });
+
+      // 子フォルダを再帰描画
+      const sortedTopFolders = Array.from(tree.children.values()).sort((a, b) =>
+        a.name.localeCompare(b.name, "ja", { numeric: true })
+      );
+      sortedTopFolders.forEach(folderNode => {
+        html += buildTreeFolderNodeHtml(folderNode);
+      });
+
+      container.innerHTML = html || `<p class="px-3 py-4 text-xs text-slate-500">資料が登録されていません</p>`;
+    }
+
+    function buildTreeFolderNodeHtml(node) {
+      const isExpanded = state.expandedPaths.has(node.fullPath);
+      const isSelected = state.workspaceMode === "hub" && state.quickScope === "folder" && state.activePath === node.fullPath;
+      const escapedPath = escapeAttr(node.fullPath);
+
+      const sortedChildren = Array.from(node.children.values()).sort((a, b) =>
+        a.name.localeCompare(b.name, "ja", { numeric: true })
+      );
+      const sortedDocs = [...node.directDocs].sort((a, b) => a.title.localeCompare(b.title, "ja"));
+
+      return `
+        <div class="tree-branch">
+          <div class="group flex items-center gap-1 rounded-lg px-1.5 py-1.5 transition-all ${
+            isSelected
+              ? "bg-indigo-500/20 text-white border border-indigo-500/35"
+              : "text-slate-300 hover:text-white hover:bg-white/[0.05] border border-transparent"
+          }">
+            <!-- 展開/折りたたみ矢印 -->
+            <button onclick="toggleTreeExpand('${escapedPath}')" class="p-1 rounded hover:bg-white/10 text-slate-500 hover:text-slate-200 shrink-0 transition-transform ${isExpanded ? 'rotate-90' : ''}" aria-label="展開切替">
+              <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+
+            <!-- フォルダ選択ボタン -->
+            <button onclick="selectFolderPath('${escapedPath}')" class="flex-1 flex items-center justify-between gap-2 min-w-0 text-left">
+              <span class="flex items-center gap-2 min-w-0">
+                <svg class="w-3.5 h-3.5 shrink-0 ${isSelected ? 'text-cyan-300' : 'text-cyan-400/80'}" fill="${isExpanded ? 'currentColor' : 'none'}" fill-opacity="0.2" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/>
+                </svg>
+                <span class="text-xs font-medium truncate">${escapeHtml(node.name)}</span>
+              </span>
+              <span class="px-1.5 py-0.5 rounded font-mono text-[10px] shrink-0 ${
+                isSelected ? "bg-indigo-500/30 text-indigo-100" : "text-slate-500 group-hover:text-slate-300"
+              }">${node.totalDocCount}</span>
+            </button>
+          </div>
+
+          <!-- 子ノード（サブフォルダ＆直下ファイル） -->
+          ${isExpanded ? `
+            <div class="tree-children pl-4 mt-0.5 space-y-0.5">
+              ${sortedChildren.map(child => buildTreeFolderNodeHtml(child)).join("")}
+              ${sortedDocs.map(doc => buildTreeDocLeafHtml(doc)).join("")}
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function buildTreeDocLeafHtml(doc) {
+      const meta = TYPE_META[doc.type] || TYPE_META.link;
+      const isViewing = state.workspaceMode === "reader" && state.activeDocId === doc.id;
+      const escapedId = escapeAttr(doc.id);
+
+      return `
+        <div class="group flex items-center gap-1 rounded-lg pl-2 pr-1 py-1.5 transition-all ${
+          isViewing
+            ? "bg-gradient-to-r from-indigo-500/25 to-cyan-500/15 text-white border border-indigo-400/40 shadow-sm"
+            : "text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent"
+        }">
+          <button onclick="openDirectViewer('${escapedId}')" class="flex-1 flex items-center gap-2 min-w-0 text-left" title="${escapeHtml(doc.title)}（クリックで右画面に即表示）">
+            <span class="${meta.dotColor} shrink-0">${meta.miniSvg}</span>
+            <span class="text-[11.5px] truncate ${isViewing ? 'font-semibold text-white' : ''}">${escapeHtml(doc.title)}</span>
+          </button>
+
+          <!-- ツリーから1クリックで別タブ直接開くアイコン -->
+          <a href="${escapeHtml(doc.url)}" target="_blank" rel="noopener noreferrer" onclick="recordRecent('${escapedId}')" class="opacity-0 group-hover:opacity-100 focus:opacity-100 p-1 rounded hover:bg-white/10 text-slate-400 hover:text-cyan-300 transition-all shrink-0" title="新しいタブで直接開く">
+            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      `;
+    }
+
+    /**
+     * パンくずリスト描画
+     */
+    function renderBreadcrumbs() {
+      const bar = document.getElementById("breadcrumb-bar");
+      const nav = document.getElementById("breadcrumb-nav");
+      const actions = document.getElementById("breadcrumb-actions");
+
+      if (state.workspaceMode === "drive") {
+        bar.classList.add("hidden");
+        return;
+      }
+      bar.classList.remove("hidden");
+
+      const items = [];
+      items.push(`
+        <button onclick="selectRootAll()" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg hover:bg-white/[0.06] text-slate-400 hover:text-white transition-colors">
+          <svg class="w-3.5 h-3.5 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span>Root</span>
+        </button>
+      `);
+
+      const currentDoc = state.workspaceMode === "reader"
+        ? state.documents.find(d => d.id === state.activeDocId)
+        : null;
+
+      if (state.workspaceMode === "hub" && state.quickScope === "pinned") {
+        items.push(`<span class="text-slate-600">/</span>`);
+        items.push(`<span class="px-2 py-1 rounded-lg bg-amber-500/10 text-amber-300 font-medium">ピン留め済み</span>`);
+      } else {
+        const pathStr = currentDoc ? normalizePath(currentDoc.folderPath) : normalizePath(state.activePath);
+        if (pathStr) {
+          let acc = "";
+          const parts = pathStr.split("/");
+          parts.forEach((seg, idx) => {
+            acc = acc ? `${acc}/${seg}` : seg;
+            const isLast = !currentDoc && idx === parts.length - 1;
+            items.push(`<span class="text-slate-600">/</span>`);
+            if (isLast) {
+              items.push(`<span class="px-2 py-1 rounded-lg bg-white/[0.06] text-white font-semibold">${escapeHtml(seg)}</span>`);
+            } else {
+              items.push(`<button onclick="selectFolderPath('${escapeAttr(acc)}')" class="px-2 py-1 rounded-lg hover:bg-white/[0.06] text-slate-300 hover:text-white transition-colors">${escapeHtml(seg)}</button>`);
+            }
+          });
+        }
+      }
+
+      if (currentDoc) {
+        items.push(`<span class="text-slate-600">/</span>`);
+        items.push(`<span class="px-2 py-1 rounded-lg bg-indigo-500/20 border border-indigo-500/30 text-indigo-200 font-semibold">${escapeHtml(currentDoc.title)}</span>`);
+      }
+
+      nav.innerHTML = items.join("");
+
+      // パンくず右側の補助アクション
+      if (state.workspaceMode === "reader") {
+        actions.innerHTML = `
+          <button onclick="closeDirectViewer()" class="text-[11px] text-slate-400 hover:text-white px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-white/[0.09] transition-colors">
+            カード一覧へ戻る
+          </button>
+        `;
+      } else if (state.activePath) {
+        const parentPath = state.activePath.includes("/") ? state.activePath.split("/").slice(0, -1).join("/") : "";
+        actions.innerHTML = `
+          <button onclick="${parentPath ? `selectFolderPath('${escapeAttr(parentPath)}')` : 'selectRootAll()'}" class="text-[11px] text-slate-400 hover:text-white px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-white/[0.09] flex items-center gap-1 transition-colors">
+            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+            <span>上の階層へ</span>
+          </button>
+        `;
+      } else {
+        actions.innerHTML = "";
+      }
+    }
+
+    function renderTypeFilters() {
+      const container = document.getElementById("type-filter-list");
+      container.innerHTML = "";
+      const types = [
+        { id: "all", label: "All" },
+        { id: "folder", label: "Folder" },
+        { id: "doc", label: "Docs" },
+        { id: "sheet", label: "Sheets" },
+        { id: "slide", label: "Slides" },
+        { id: "pdf", label: "PDF" }
+      ];
+
+      types.forEach(t => {
+        const active = state.activeType === t.id;
+        const btn = document.createElement("button");
+        btn.onclick = () => {
+          state.activeType = active ? "all" : t.id;
+          if (state.workspaceMode !== "hub") {
+            state.workspaceMode = "hub";
+            state.activeDocId = null;
+          }
+          renderAll();
+        };
+        btn.className = `px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-all ${
+          active
+            ? "bg-indigo-500/20 text-indigo-200 border-indigo-500/40"
+            : "bg-white/[0.03] text-slate-400 border-white/[0.06] hover:text-slate-200 hover:bg-white/[0.06]"
+        }`;
+        btn.textContent = t.label;
+        container.appendChild(btn);
+      });
+    }
+
+    function renderRecentList() {
+      const section = document.getElementById("recent-section");
+      const list = document.getElementById("recent-list");
+      const recentDocs = state.recentIds
+        .map(id => state.documents.find(d => d.id === id))
+        .filter(Boolean)
+        .slice(0, 4);
+
+      if (recentDocs.length === 0) {
+        section.classList.add("hidden");
+        return;
+      }
+
+      section.classList.remove("hidden");
+      list.innerHTML = "";
+      recentDocs.forEach(doc => {
+        const btn = document.createElement("button");
+        btn.onclick = () => openDirectViewer(doc.id);
+        btn.className = "w-full text-left px-2.5 py-1.5 rounded-lg text-[11.5px] text-slate-400 hover:text-white hover:bg-white/[0.05] transition-colors flex items-center gap-2 truncate";
+        btn.innerHTML = `
+          <span class="w-1.5 h-1.5 rounded-full bg-indigo-400/70 shrink-0"></span>
+          <span class="truncate">${escapeHtml(doc.title)}</span>
+        `;
+        list.appendChild(btn);
+      });
+    }
+
+    function renderHubControls() {
+      const titleEl = document.getElementById("current-folder-title");
+      const descEl = document.getElementById("current-folder-desc");
+
+      if (state.searchQuery.trim()) {
+        titleEl.textContent = `「${state.searchQuery.trim()}」の検索結果`;
+descEl.textContent=state.activePath?state.activePath+" 内で検索中。「すべて」で全体を検索できます。":"資料名・分類・説明・タグをまとめて検索しています。";
+      } else if (state.quickScope === "pinned") {
+        titleEl.textContent = "ピン留め済みドキュメント";
+        descEl.textContent = "よく使う重要な資料にすぐアクセスできます。";
+      } else if (state.activePath) {
+        const parts = state.activePath.split("/");
+        titleEl.textContent = parts[parts.length - 1];
+        descEl.textContent = `階層: ${state.activePath} — クリックでその場閲覧、右上のアイコンで別タブ直開きができます。`;
+      } else {
+        titleEl.textContent = "すべての資料";
+descEl.textContent="目的別に絞り込むか、キーワードで検索できます。";
+      }
+
+      // 配下含有トグル表示
+      const nestedBtn = document.getElementById("nested-toggle-btn");
+      const nestedLabel = document.getElementById("nested-toggle-label");
+      const hideNestedToggle = state.quickScope === "pinned" || Boolean(state.searchQuery.trim());
+      nestedBtn.classList.toggle("hidden", hideNestedToggle);
+      nestedBtn.className = `px-3 py-2 rounded-xl border text-xs font-medium flex items-center gap-1.5 transition-all ${hideNestedToggle ? 'hidden' : ''} ${
+        state.includeNestedDocs
+          ? "bg-indigo-500/15 border-indigo-500/35 text-indigo-200"
+          : "bg-obsidian-900 border-white/[0.08] text-slate-400 hover:text-white"
+      }`;
+      nestedLabel.textContent = state.includeNestedDocs ? "配下も表示" : "この階層のみ";
+
+      // レイアウトボタン
+      const gridBtn = document.getElementById("layout-grid-btn");
+      const listBtn = document.getElementById("layout-list-btn");
+      const activeCls = "bg-indigo-500/25 text-indigo-300";
+      const idleCls = "text-slate-400 hover:text-white";
+      gridBtn.className = `p-1.5 rounded-lg transition-colors ${state.layout === "grid" ? activeCls : idleCls}`;
+      listBtn.className = `p-1.5 rounded-lg transition-colors ${state.layout === "list" ? activeCls : idleCls}`;
+    }
+
+    function renderActiveFilters() {
+      const el = document.getElementById("active-filters");
+      el.innerHTML = "";
+      const pills = [];
+
+      if (state.activeType !== "all") {
+        pills.push({ label: `種別: ${TYPE_META[state.activeType]?.label || state.activeType}`, onRemove: () => { state.activeType = "all"; renderAll(); } });
+      }
+      if (state.activeTag) {
+        pills.push({ label: `#${state.activeTag}`, onRemove: () => { state.activeTag = ""; renderAll(); } });
+      }
+      if (state.searchQuery.trim()) {
+        pills.push({ label: `検索: "${state.searchQuery.trim()}"`, onRemove: () => clearSearch() });
+      }
+
+      if (pills.length === 0) {
+        el.classList.add("hidden");
+        return;
+      }
+
+      el.classList.remove("hidden");
+      pills.forEach(p => {
+        const chip = document.createElement("button");
+        chip.onclick = p.onRemove;
+        chip.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-[11px] text-indigo-200 hover:bg-indigo-500/25 transition-colors";
+        chip.innerHTML = `<span>${escapeHtml(p.label)}</span><span class="text-indigo-300">×</span>`;
+        el.appendChild(chip);
+      });
+    }
+
+    /**
+     * ハイブリッド本体描画（サブフォルダカード ＋ ドキュメントカード）
+     */
+    function renderHybridContent() {
+      const tree = buildFolderTree(state.documents);
+      const subfoldersSec = document.getElementById("subfolders-section");
+      const subfoldersBox = document.getElementById("subfolders-container");
+      const docsHeader = document.getElementById("docs-section-header");
+      const docsBox = document.getElementById("documents-container");
+      const emptyEl = document.getElementById("empty-state");
+
+      const isFiltering = Boolean(state.searchQuery.trim()) || state.activeType !== "all" || Boolean(state.activeTag) || state.quickScope === "pinned";
+
+      // 1. サブフォルダカードの描画（通常階層ブラウズ時）
+      let childFolders = [];
+      if (!isFiltering) {
+        const currentNode = findTreeNode(tree, state.activePath);
+        childFolders = Array.from(currentNode.children.values()).sort((a, b) =>
+          a.name.localeCompare(b.name, "ja", { numeric: true })
+        );
+      }
+
+      if (childFolders.length > 0) {
+        subfoldersSec.classList.remove("hidden");
+        subfoldersBox.innerHTML = childFolders.map(folder => `
+          <button onclick="selectFolderPath('${escapeAttr(folder.fullPath)}')" class="folder-card group text-left rounded-2xl border border-white/[0.08] p-4 flex items-center justify-between gap-3 animate-fade-in">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/25 flex items-center justify-center text-cyan-400 shrink-0 group-hover:scale-105 transition-transform">
+                <svg class="w-5 h-5" fill="currentColor" fill-opacity="0.2" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <h4 class="text-sm font-bold text-white group-hover:text-cyan-300 transition-colors truncate">${escapeHtml(folder.name)}</h4>
+                <p class="text-[11px] text-slate-400 mt-0.5 font-mono">
+                  ${folder.totalDocCount} 資料${folder.children.size > 0 ? ` ・ ${folder.children.size} フォルダ` : ""}
+                </p>
+              </div>
+            </div>
+            <svg class="w-4 h-4 text-slate-500 group-hover:text-cyan-300 group-hover:translate-x-0.5 transition-all shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+          </button>
+        `).join("");
+      } else {
+        subfoldersSec.classList.add("hidden");
+        subfoldersBox.innerHTML = "";
+      }
+
+      // 2. ドキュメントカードのフィルタ＆描画
+      const docs = getFilteredDocuments();
+      document.getElementById("result-count-pill").textContent = `${docs.length}件`;
+
+      if (docs.length === 0 && childFolders.length === 0) {
+        docsHeader.classList.add("hidden");
+        docsBox.innerHTML = "";
+        emptyEl.classList.remove("hidden");
+        return;
+      }
+
+      emptyEl.classList.add("hidden");
+      docsHeader.classList.toggle("hidden", docs.length === 0);
+
+      if (docs.length === 0) {
+        docsBox.innerHTML = "";
+        return;
+      }
+
+      if (state.layout === "grid") {
+        docsBox.className = "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4";
+        docsBox.innerHTML = docs.map(doc => buildGridCardHtml(doc)).join("");
+      } else {
+        docsBox.className = "flex flex-col gap-2.5";
+        docsBox.innerHTML = docs.map(doc => buildListRowHtml(doc)).join("");
+      }
+    }
+
+    function getFilteredDocuments() {
+const norm=v=>v.normalize("NFKC").trim().toLowerCase();const q=norm(state.searchQuery);
+      const activePath = normalizePath(state.activePath);
+
+      return state.documents
+        .filter(doc => {
+          if (state.quickScope === "pinned" && !state.pinnedIds.includes(doc.id)) return false;
+
+          // 検索していない通常ブラウズ時は選択階層で絞り込み
+if(state.quickScope!=="pinned"){
+            const docPath = normalizePath(doc.folderPath);
+            if (activePath) {
+              if (state.includeNestedDocs) {
+                if (docPath !== activePath && !docPath.startsWith(activePath + "/")) return false;
+              } else {
+                if (docPath !== activePath) return false;
+              }
+            } else if (!state.includeNestedDocs) {
+              // Rootかつ「この階層のみ」のときはルート直下のみ表示
+              if (docPath !== "") return false;
+            }
+          }
+
+          if (state.activeType !== "all" && doc.type !== state.activeType) return false;
+          if (state.activeTag && !(doc.tags || []).includes(state.activeTag)) return false;
+
+          if (q) {
+            const haystack = [
+              doc.title,
+              doc.description,
+              doc.folderPath,
+              doc.owner,
+              ...(doc.tags || [])
+            ].join(" ").toLowerCase();
+return q.split(/\s+/u).every(word=>norm(haystack).includes(word));
+          }
+          return true;
+        })
+        .sort((a, b) => {
+          if (state.sortBy === "title") return a.title.localeCompare(b.title, "ja");
+          if (state.sortBy === "newest") return (b.updatedAt || "").localeCompare(a.updatedAt || "");
+          const pinDiff = (state.pinnedIds.includes(b.id) ? 1 : 0) - (state.pinnedIds.includes(a.id) ? 1 : 0);
+          if (pinDiff !== 0) return pinDiff;
+          const featDiff = (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+          if (featDiff !== 0) return featDiff;
+          return (b.updatedAt || "").localeCompare(a.updatedAt || "");
+        });
+    }
+
+    function buildGridCardHtml(doc) {
+      const meta = TYPE_META[doc.type] || TYPE_META.link;
+      const isPinned = state.pinnedIds.includes(doc.id);
+      const pathLabel = doc.folderPath || "Root";
+      const escapedId = escapeAttr(doc.id);
+
+      return `
+        <article onclick="openDirectViewer('${escapedId}')" class="glass-card group relative rounded-2xl border border-white/[0.08] p-5 flex flex-col justify-between cursor-pointer animate-fade-in">
+          <div>
+            <!-- 上段：アイコン + バッジ + クイック操作 -->
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-10 h-10 rounded-xl ${meta.iconBg} flex items-center justify-center shrink-0">
+                  ${meta.svg}
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded-md border text-[10px] font-semibold font-mono ${meta.badgeClass}">${meta.label}</span>
+                    ${doc.featured ? `<span class="px-2 py-0.5 rounded-md bg-indigo-500/20 border border-indigo-500/30 text-[10px] font-semibold text-indigo-200">重要</span>` : ""}
+                  </div>
+                  <p class="text-[10.5px] text-slate-500 truncate mt-1 font-mono" title="${escapeHtml(pathLabel)}">${highlightText(pathLabel, state.searchQuery)}</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-0.5 shrink-0" onclick="event.stopPropagation()">
+                <button onclick="togglePin('${escapedId}')" class="p-1.5 rounded-lg transition-colors ${
+                  isPinned ? "text-amber-400 bg-amber-400/10" : "text-slate-500 hover:text-slate-200 hover:bg-white/[0.06]"
+                }" title="${isPinned ? 'ピン留め解除' : 'ピン留め'}">
+                  <svg class="w-4 h-4" fill="${isPinned ? 'currentColor' : 'none'}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                </button>
+                <button onclick="copyDocUrl('${escapeAttr(doc.url)}')" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-white/[0.06] transition-colors" title="URLをコピー">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- タイトル & 説明 -->
+            <h3 class="text-sm sm:text-[15px] font-bold text-white group-hover:text-indigo-300 transition-colors leading-snug line-clamp-2">
+              ${highlightText(doc.title, state.searchQuery)}
+            </h3>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed line-clamp-2">
+              ${highlightText(doc.description || "説明は設定されていません。", state.searchQuery)}
+            </p>
+          </div>
+
+          <!-- 下段：タグ & 直接閲覧/直接開くアクション -->
+          <div class="mt-4 pt-3 border-t border-white/[0.06] space-y-3">
+            ${(doc.tags && doc.tags.length > 0) ? `
+              <div class="flex flex-wrap gap-1.5" onclick="event.stopPropagation()">
+                ${doc.tags.map(tag => `
+                  <button onclick="filterByTag('${escapeAttr(tag)}')" class="px-2 py-0.5 rounded-md bg-white/[0.04] hover:bg-indigo-500/20 border border-white/[0.06] hover:border-indigo-500/30 text-[10px] text-slate-300 hover:text-indigo-200 transition-colors">
+                    #${escapeHtml(tag)}
+                  </button>
+                `).join("")}
+              </div>
+            ` : ""}
+
+            <div class="flex items-center justify-between gap-2" onclick="event.stopPropagation()">
+              <span class="text-[11px] text-slate-500 truncate">${escapeHtml(doc.owner || "共有")} · <span class="font-mono">${escapeHtml(doc.updatedAt || "")}</span></span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="openDirectViewer('${escapedId}')" class="px-2.5 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/30 border border-indigo-500/30 text-[11px] font-semibold text-indigo-200 transition-colors">
+                  ここで閲覧
+                </button>
+                <a href="${escapeHtml(doc.url)}" target="_blank" rel="noopener noreferrer" onclick="recordRecent('${escapedId}')" class="px-2.5 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.12] border border-white/[0.08] text-[11px] font-medium text-slate-200 hover:text-white inline-flex items-center gap-1 transition-colors" title="Googleドライブで直接開く">
+                  <span>開く</span>
+                  <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function buildListRowHtml(doc) {
+      const meta = TYPE_META[doc.type] || TYPE_META.link;
+      const isPinned = state.pinnedIds.includes(doc.id);
+      const escapedId = escapeAttr(doc.id);
+
+      return `
+        <article onclick="openDirectViewer('${escapedId}')" class="glass-card group rounded-xl border border-white/[0.08] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer animate-fade-in">
+          <div class="flex items-center gap-3.5 min-w-0 flex-1">
+            <div class="w-9 h-9 rounded-xl ${meta.iconBg} flex items-center justify-center shrink-0">
+              ${meta.svg}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2">
+                <h3 class="text-sm font-bold text-white group-hover:text-indigo-300 transition-colors truncate">
+                  ${highlightText(doc.title, state.searchQuery)}
+                </h3>
+                ${doc.featured ? `<span class="px-1.5 py-0.5 rounded bg-indigo-500/20 text-[10px] font-semibold text-indigo-200 shrink-0">重要</span>` : ""}
+              </div>
+              <div class="flex items-center gap-2 text-[11px] text-slate-400 mt-0.5 truncate">
+                <span class="font-mono text-slate-500">${escapeHtml(doc.folderPath || "Root")}</span>
+                <span>•</span>
+                <span class="truncate">${highlightText(doc.description || "", state.searchQuery)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0" onclick="event.stopPropagation()">
+            <span class="px-2 py-0.5 rounded-md border font-mono text-[10px] ${meta.badgeClass}">${meta.label}</span>
+            <button onclick="togglePin('${escapedId}')" class="p-1.5 rounded-lg transition-colors ${isPinned ? 'text-amber-400 bg-amber-400/10' : 'text-slate-500 hover:text-white hover:bg-white/[0.06]'}" title="ピン留め">
+              <svg class="w-4 h-4" fill="${isPinned ? 'currentColor' : 'none'}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+            </button>
+            <button onclick="openDirectViewer('${escapedId}')" class="px-3 py-1.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-600 text-xs font-semibold text-indigo-200 hover:text-white transition-colors">
+              ここで閲覧
+            </button>
+            <a href="${escapeHtml(doc.url)}" target="_blank" rel="noopener noreferrer" onclick="recordRecent('${escapedId}')" class="px-3 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.14] text-xs font-medium text-slate-200 hover:text-white inline-flex items-center gap-1 transition-colors">
+              <span>開く</span>
+              <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // ツリー操作 & ナビゲーション制御
+    // =========================================================================
+    function toggleTreeExpand(path) {
+      if (state.expandedPaths.has(path)) {
+        state.expandedPaths.delete(path);
+      } else {
+        state.expandedPaths.add(path);
+      }
+      renderExplorerTree();
+    }
+
+    function expandAllTree() {
+      collectAllFolderPaths().forEach(p => state.expandedPaths.add(p));
+      renderExplorerTree();
+    }
+
+    function collapseAllTree() {
+      state.expandedPaths.clear();
+      renderExplorerTree();
+    }
+
+    function selectRootAll() {
+      state.workspaceMode = "hub";
+      state.quickScope = "all";
+      state.activePath = "";
+      state.activeDocId = null;
+      clearSearchSilent();
+      renderAll();
+      toggleMobileSidebar(false);
+    }
+
+    function selectQuickScope(scope) {
+clearSearchSilent();state.activeTag="";state.activeType="all";state.workspaceMode="hub";
+      state.quickScope = scope;
+      state.activePath = "";
+      state.activeDocId = null;
+      renderAll();
+      toggleMobileSidebar(false);
+    }
+
+    function selectFolderPath(path) {
+state.activeType="all";state.activeTag="";const clean=normalizePath(path);
+      state.workspaceMode = "hub";
+      state.quickScope = clean ? "folder" : "all";
+      state.activePath = clean;
+      state.activeDocId = null;
+
+      // 選択フォルダと親フォルダをツリー上で自動展開
+      if (clean) {
+        let acc = "";
+        clean.split("/").forEach(seg => {
+          acc = acc ? `${acc}/${seg}` : seg;
+          state.expandedPaths.add(acc);
+        });
+      }
+
+      clearSearchSilent();
+      renderAll();
+      toggleMobileSidebar(false);
+    }
+
+    function toggleIncludeNested() {
+      state.includeNestedDocs = !state.includeNestedDocs;
+      renderAll();
+    }
+
+    // =========================================================================
+    // インライン直接ドキュメントビューワー制御
+    // =========================================================================
+    function openDirectViewer(docId) {
+      const doc = state.documents.find(d => d.id === docId);
+      if (!doc) return;
+
+      state.workspaceMode = "reader";
+      state.activeDocId = doc.id;
+      recordRecent(doc.id);
+
+      // 該当ドキュメントの所属フォルダをツリー上で展開しておく
+      const docPath = normalizePath(doc.folderPath);
+      if (docPath) {
+        let acc = "";
+        docPath.split("/").forEach(seg => {
+          acc = acc ? `${acc}/${seg}` : seg;
+          state.expandedPaths.add(acc);
+        });
+      }
+
+      // ヘッダー情報セット
+      const meta = TYPE_META[doc.type] || TYPE_META.link;
+      document.getElementById("reader-icon").className = `w-10 h-10 rounded-xl ${meta.iconBg} flex items-center justify-center shrink-0`;
+      document.getElementById("reader-icon").innerHTML = meta.svg;
+      document.getElementById("reader-title").textContent = doc.title;
+      document.getElementById("reader-type-badge").className = `px-2 py-0.5 rounded-md border font-mono text-[10px] shrink-0 ${meta.badgeClass}`;
+      document.getElementById("reader-type-badge").textContent = meta.label;
+      document.getElementById("reader-meta-owner").textContent = doc.owner || "共有ドキュメント";
+      document.getElementById("reader-meta-date").textContent = doc.updatedAt || "";
+      document.getElementById("reader-open-btn").href = doc.url;
+
+      const descEl = document.getElementById("reader-desc");
+      const tagsEl = document.getElementById("reader-tags");
+      const infoStrip = document.getElementById("reader-info-strip");
+      descEl.textContent = doc.description || "";
+      tagsEl.innerHTML = (doc.tags || []).map(t => `<span class="px-2 py-0.5 rounded-md bg-white/[0.05] border border-white/[0.08] text-[10px] text-slate-300">#${escapeHtml(t)}</span>`).join("");
+      infoStrip.classList.toggle("hidden", !doc.description && (!doc.tags || doc.tags.length === 0));
+
+      // フォルダ型ドキュメントはデフォルトでダーク適応ON、それ以外はユーザー設定を尊重
+state.readerDarkMode=false;
+      updateReaderControlsUI();
+
+      // iframeへ直接ロード
+      const loader = document.getElementById("reader-loader");
+      loader.classList.remove("opacity-0");
+      const iframe = document.getElementById("reader-iframe");
+if(DEMO){iframe.srcdoc=samplePage(doc)}else       iframe.src = buildEmbedPreviewUrl(doc.url);
+
+      renderAll();
+      toggleMobileSidebar(false);
+    }
+
+    function closeDirectViewer() {
+      const currentDoc = state.documents.find(d => d.id === state.activeDocId);
+      document.getElementById("reader-iframe").src = "about:blank";
+      state.workspaceMode = "hub";
+state.activeDocId = null;
+      renderAll();
+    }
+
+    function toggleReaderDarkFilter() {
+      state.readerDarkMode = !state.readerDarkMode;
+      updateReaderControlsUI();
+    }
+
+    function updateReaderControlsUI() {
+      const iframe = document.getElementById("reader-iframe");
+      iframe.classList.toggle("drive-dark-filter", state.readerDarkMode);
+
+      const darkBtn = document.getElementById("reader-dark-btn");
+      darkBtn.className = `px-2.5 py-2 rounded-xl border text-xs font-medium flex items-center gap-1.5 transition-all ${
+        state.readerDarkMode
+          ? "bg-indigo-500/20 border-indigo-500/40 text-indigo-200"
+          : "bg-white/[0.05] border-white/[0.08] text-slate-400 hover:text-white"
+      }`;
+
+      const isPinned = state.activeDocId && state.pinnedIds.includes(state.activeDocId);
+      const pinBtn = document.getElementById("reader-pin-btn");
+      pinBtn.className = `p-2 rounded-xl border transition-colors ${
+        isPinned
+          ? "bg-amber-400/15 border-amber-400/35 text-amber-400"
+          : "bg-white/[0.05] hover:bg-white/[0.1] border-white/[0.08] text-slate-300"
+      }`;
+      pinBtn.innerHTML = `<svg class="w-4 h-4" fill="${isPinned ? 'currentColor' : 'none'}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>`;
+    }
+
+    function togglePinFromReader() {
+      if (!state.activeDocId) return;
+      togglePin(state.activeDocId);
+      updateReaderControlsUI();
+    }
+
+    function copyReaderUrl() {
+      const doc = state.documents.find(d => d.id === state.activeDocId);
+      if (doc) copyDocUrl(doc.url);
+    }
+
+    // =========================================================================
+    // モード切替 & Google Drive ライブ埋め込み制御
+    // =========================================================================
+    function switchWorkspaceMode(mode) {
+      if (mode !== "reader") {
+        document.getElementById("reader-iframe").src = "about:blank";
+        state.activeDocId = null;
+      }
+      state.workspaceMode = mode;
+      renderAll();
+
+      if (mode === "drive" && !state.driveIframeLoaded) {
+        loadDriveEmbedIframe();
+      }
+      toggleMobileSidebar(false);
+    }
+
+    function updateWorkspaceModeUI() {
+      document.getElementById("view-hub").classList.toggle("hidden", state.workspaceMode !== "hub");
+      document.getElementById("view-reader").classList.toggle("hidden", state.workspaceMode !== "reader");
+      document.getElementById("view-drive").classList.toggle("hidden", state.workspaceMode !== "drive");
+
+      const isDrive = state.workspaceMode === "drive";
+      const activeBtn = "bg-indigo-600 text-white shadow-md shadow-indigo-600/25";
+      const idleBtn = "text-slate-400 hover:text-white";
+      document.getElementById("mode-btn-hub").className = `flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-semibold transition-all ${!isDrive ? activeBtn : idleBtn}`;
+      document.getElementById("mode-btn-drive").className = `flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-semibold transition-all ${isDrive ? activeBtn : idleBtn}`;
+
+      updateDriveControlsUI();
+    }
+
+    function loadDriveEmbedIframe() {
+      const iframe = document.getElementById("drive-embed-iframe");
+      const loader = document.getElementById("drive-loading");
+      loader.classList.remove("opacity-0");
+if(DEMO){iframe.srcdoc=sampleList()}else       iframe.src = `https://drive.google.com/embeddedfolderview?id=${SITE_CONFIG.rootDriveFolderId}#${state.driveEmbedStyle}`;
+      state.driveIframeLoaded = true;
+      updateDriveControlsUI();
+    }
+
+    function setDriveEmbedStyle(style) {
+      state.driveEmbedStyle = style;
+      loadDriveEmbedIframe();
+    }
+
+    function reloadDriveIframe() {
+      loadDriveEmbedIframe();
+      showToast("Google Drive フォルダを再読み込みしました", "info");
+    }
+
+    function toggleDriveDarkFilter() {
+      state.driveDarkMode = !state.driveDarkMode;
+      updateDriveControlsUI();
+    }
+
+    function updateDriveControlsUI() {
+      const iframe = document.getElementById("drive-embed-iframe");
+      iframe.classList.toggle("drive-dark-filter", state.driveDarkMode);
+
+      const listBtn = document.getElementById("drive-mode-list");
+      const gridBtn = document.getElementById("drive-mode-grid");
+      listBtn.className = `px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${state.driveEmbedStyle === "list" ? "bg-indigo-500/25 text-indigo-200" : "text-slate-400 hover:text-white"}`;
+      gridBtn.className = `px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${state.driveEmbedStyle === "grid" ? "bg-indigo-500/25 text-indigo-200" : "text-slate-400 hover:text-white"}`;
+
+      const darkBtn = document.getElementById("drive-dark-toggle");
+      darkBtn.className = `px-3 py-2 rounded-xl border text-xs font-medium flex items-center gap-1.5 transition-all ${
+        state.driveDarkMode
+          ? "bg-indigo-500/20 border-indigo-500/40 text-indigo-200"
+          : "bg-white/[0.05] border-white/[0.08] text-slate-400 hover:text-white"
+      }`;
+    }
+
+    // =========================================================================
+    // インタラクション（ピン留め・履歴・サイドバー・コピー）
+    // =========================================================================
+    function togglePin(docId) {
+      const exists = state.pinnedIds.includes(docId);
+      if (exists) {
+        state.pinnedIds = state.pinnedIds.filter(id => id !== docId);
+        showToast("ピン留めを解除しました", "info");
+      } else {
+        state.pinnedIds = [docId, ...state.pinnedIds];
+        showToast("ドキュメントをピン留めしました", "success");
+      }
+      SafeStorage.set("kit2_pinned", state.pinnedIds);
+      renderAll();
+    }
+
+    function recordRecent(docId) {
+      state.recentIds = [docId, ...state.recentIds.filter(id => id !== docId)].slice(0, 6);
+      SafeStorage.set("kit2_recent", state.recentIds);
+      renderRecentList();
+    }
+
+    function clearRecent() {
+      state.recentIds = [];
+      SafeStorage.set("kit2_recent", []);
+      renderRecentList();
+      showToast("閲覧履歴をクリアしました", "info");
+    }
+
+    function filterByTag(tag) {
+      state.activeTag = state.activeTag === tag ? "" : tag;
+      renderAll();
+    }
+
+    function setSort(val) {
+      state.sortBy = val;
+      renderHybridContent();
+    }
+
+    function setLayout(val) {
+      state.layout = val;
+      renderHubControls();
+      renderHybridContent();
+    }
+
+    function clearSearchSilent() {
+      state.searchQuery = "";
+      document.getElementById("search-input").value = "";
+      document.getElementById("search-clear-btn").classList.add("hidden");
+    }
+
+    function clearSearch() {
+      clearSearchSilent();
+      renderAll();
+    }
+
+    function resetAllFilters() {
+      state.quickScope = "all";
+      state.activePath = "";
+      state.activeType = "all";
+      state.activeTag = "";
+      state.includeNestedDocs = true;
+      clearSearchSilent();
+      renderAll();
+    }
+
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById("sidebar");
+      const backdrop = document.getElementById("mobile-backdrop");
+      if (open) {
+        sidebar.classList.remove("-translate-x-full");
+        backdrop.classList.remove("hidden");
+      } else {
+        sidebar.classList.add("-translate-x-full");
+        backdrop.classList.add("hidden");
+      }
+    }
+
+    function toggleDesktopSidebar() {
+      state.desktopSidebarCollapsed = !state.desktopSidebarCollapsed;
+      const sidebar = document.getElementById("sidebar");
+      sidebar.classList.toggle("lg:hidden", state.desktopSidebarCollapsed);
+    }
+
+    function copyTextToClipboard(text) {
+      try {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(textarea);
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function copyDocUrl(url) {if(DEMO)url=new URL(url,location.href).href;
+      if (copyTextToClipboard(url)) {
+        showToast("共有リンクをクリップボードにコピーしました", "success");
+      } else {
+        showToast("コピーに失敗しました", "error");
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+        .replace(/\\/g, "\\\\")
+        .replace(/'/g, "\\'")
+        .replace(/"/g, "&quot;");
+    }
+
+    function highlightText(text, query) {
+      const safe = escapeHtml(text);
+      const q = (query || "").trim();
+      if (!q) return safe;
+      const escapedQ = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return safe.replace(new RegExp(`(${escapedQ})`, "gi"), `<mark class="bg-indigo-500/40 text-indigo-100 rounded px-0.5">$1</mark>`);
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const styles = {
+        success: "bg-emerald-950/95 border-emerald-500/40 text-emerald-200",
+        error: "bg-rose-950/95 border-rose-500/40 text-rose-200",
+        info: "bg-obsidian-850/95 border-indigo-500/40 text-slate-100"
+      };
+
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-2xl backdrop-blur-md text-xs font-medium flex items-center gap-2.5 animate-slide-up ${styles[type] || styles.info}`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full ${type === 'success' ? 'bg-emerald-400' : type === 'error' ? 'bg-rose-400' : 'bg-indigo-400'}"></span>
+        <span>${escapeHtml(message)}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(8px)";
+        toast.style.transition = "all 0.25s ease";
+        setTimeout(() => toast.remove(), 260);
+      }, 3000);
+    }
+
+    function samplePage(d){
+const headings=["なぜ必要？","手順","確認すること"];
+return '<!doctype html><html lang="ja"><meta charset="utf-8"><style>body{font:16px/1.8 system-ui;background:#fff;color:#203553;max-width:760px;padding:4vw;margin:auto}b,h2{color:#316093;font-size:16px}h1{font-size:25px}h2{border-top:1px solid #dadfea;padding-top:12px;margin-bottom:3px}p{margin-top:3px}aside{padding:14px;background:#edf4fc;border-left:4px solid #7285f7}</style><body><b>DOCUMENT　 /　架空の資料</b><h1>'+escapeHtml(d.title)+'</h1>'+d.steps.map((v,i)=>'<h2>'+headings[i]+'</h2><p>'+escapeHtml(v)+'</p>').join('')+'<aside>AIに依頼する例　「この手順書をもとに、作業前後のチェックリストを作ってください。不明点は未確認と明記してください。」</aside></body></html>';
+}
+function sampleList(){return '<style>body{font:15px/1.8 system-ui;color:#172136;padding:20px}a{display:block;color:#244379;padding:10px;border-bottom:1px solid #ddd}</style>Drive 表示の見本（実際のDriveには接続していません）'+INITIAL_DOCUMENTS.map(d=>'<a rel="noopener" target="_blank" href="'+escapeHtml(new URL(d.url,location.href).href)+'">'+escapeHtml(d.title)+'</a>').join('')}
+window.addEventListener("DOMContentLoaded",async()=>{await initApp();if(DEMO&&/^#example-\d+$/.test(location.hash))openDirectViewer(location.hash.slice(1))});
+  </script>
+</body>
+</html>

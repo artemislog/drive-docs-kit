@@ -1,0 +1,71 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';form-action 'none'">
+<title>NEXUS DOCS ｜ 設定用ページ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090d19;color:#edf3ff;font:16px/1.65 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:30px 18px}b{color:#81dfd5;letter-spacing:.12em}h1{margin:10px 0}p,small{color:#bfcde0}fieldset,section{background:#121928;border:1px solid #33415a;border-radius:14px;margin:20px 0;padding:20px}legend{color:#96e4da;font-weight:bold}label{display:block;font-size:14px;margin:6px 0}input,select,textarea,button{background:#0c1120;color:inherit;border:1px solid #485572;padding:11px;border-radius:9px;font:inherit}input,select,textarea{width:100%;margin-top:5px}button{cursor:pointer;font-weight:bold;margin:6px 8px 6px 0}button.go{background:#5145e5}button:disabled{opacity:.5}button:focus-visible,input:focus-visible{outline:3px solid #8decdc}div{display:grid;grid-template-columns:1fr 1fr;gap:12px}output{display:block;color:#ffdb8c;white-space:pre-line}textarea{height:100px}ul{padding-left:20px}li{overflow-wrap:anywhere}@media(max-width:620px){div{display:block}}
+</style>
+<main><b>NEXUS DOCS　/　SETUP</b><h1>自分の資料でポータルを作る</h1>
+<p>PC内で生成します。入力した内容を外部に送りません。原本を編集する権限やAPIキーは不要です。<br>信頼できる配布元のファイルだけを使用し、出力は非公開で保管してください。</p>
+<fieldset><legend>01　ひな形とGoogle ドライブ</legend>
+<label>同梱の index.html または前回生成した portal.html を選択<input type="file" accept=".html" id="template"></label>
+<label>共有フォルダのURL<input id="root" placeholder="https://drive.google.com/drive/folders/…"></label>
+<small>前回の portal.html を選ぶと登録済みの索引を読み込みます。別のファイルを選ぶと入力中の一覧を置き換えます。</small></fieldset>
+<fieldset><legend>02　資料を1件ずつ登録</legend>
+<label>原本の共有URL<input id="url" placeholder="https://docs.google.com/document/d/…/edit"></label>
+<div><label>資料名<input id="title" placeholder="例　サイトを前の状態に戻す"></label>
+<label>ツリーの階層（ / で区切る）<input id="folder" placeholder="サイト運用/復旧手順"></label></div>
+<div><label>タグ（カンマで区切る）<input id="tags" placeholder="復旧,サイト,引き継ぎ"></label><label>資料の種類<select id="kind"><option value="doc">Google ドキュメント</option><option value="sheet">Google スプレッドシート</option><option value="slide">Google スライド</option><option value="pdf">Drive のPDF</option></select></label></div>
+<label>検索に使う説明<input id="summary" placeholder="昨日の状態に戻したいときの手順"></label>
+<button id="add">＋ 一覧に追加</button><ul id="list"></ul><output role="status" id="msg"></output></fieldset>
+<section><b>03　共有範囲を確認して出力</b><p>資料名とURLはサイトの閲覧者に見えます。組織外に公開しないでください。</p>
+<button id="export" class="go">portal.html を生成・保存</button><button id="copy" disabled>コードをコピー</button>
+<textarea readonly aria-label="埋め込みコード" id="code" placeholder="生成後、Google サイトの「コードを埋め込む」に貼り付けます。"></textarea><output id="status" role="status"></output></section></main>
+<script>
+const $=id=>document.getElementById(id),say=t=>$('msg').textContent=t;
+let docs=[],template='',editing=-1;
+const reset=()=>{$('code').value='';$('copy').disabled=true;$('status').textContent=''};
+const keys=['title','url','folder','tags','kind','summary'];
+const link=/^https:\/\/(?:docs\.google\.com\/(document|spreadsheets|presentation)\/d\/|drive\.google\.com\/file\/d\/)([A-Za-z0-9_-]+)(?:[/?#][^<>"'\\\s]*)?$/;
+function validate(d){
+ const m=d.url.match(link);
+ if(!m||({document:'doc',spreadsheets:'sheet',presentation:'slide'}[m[1]]||'pdf')!==d.type)throw Error('資料の種類と共有URLを確認してください。通常の /d/ を含むリンクを使用します。');
+ if(!d.title||!d.folderPath||!Array.isArray(d.tags)||!/^doc-[a-zA-Z0-9_-]+$/.test(d.id))throw Error('資料名と階層が必要です。');
+ if(d.folderPath.split('/').some(v=>!v.trim()||['__proto__','constructor','prototype'].includes(v)))throw Error('階層の空欄と記号を確認してください。');
+}
+function draw(){
+ reset();$('list').replaceChildren();
+ docs.forEach((d,i)=>{
+ const li=document.createElement('li');li.textContent=d.folderPath+' ／ '+d.title+'　';
+ for(const name of ['編集','削除']){
+ const b=document.createElement('button');b.textContent=name;
+ b.onclick=()=>{if(name==='編集'){editing=i;[d.title,d.url,d.folderPath,d.tags.join(','),d.type,d.description].forEach((v,k)=>$(keys[k]).value=v);$('add').textContent='この資料を更新';$('title').focus()}
+ else if(confirm('この一覧から外しますか？原本は削除されません。')){docs.splice(i,1);clearRow();draw()}};li.append(b)}
+ $('list').append(li)
+ });say(docs.length+'件を登録中');
+}
+function clearRow(){editing=-1;keys.forEach(k=>$(k).value=k==='kind'?'doc':'');$('add').textContent='＋ 一覧に追加'}
+$('template').onchange=async()=>{
+ template='';docs=[];clearRow();draw();$('root').value='';
+ try{const text=await $('template').files[0].text();
+ const m=text.match(/<script type="application\/json" id="catalog">([\s\S]*?)<\/script>/);
+ if(!m)throw Error('この版の index.html または portal.html を選んでください。');
+ const data=JSON.parse(m[1]);
+ if(data.site.rootDriveFolderId){data.documents.forEach(validate);docs=data.documents;$('root').value='https://drive.google.com/drive/folders/'+data.site.rootDriveFolderId}
+ template=text;draw()}catch(e){say(e.message)}
+};
+$('root').oninput=reset;
+$('add').onclick=()=>{
+ const [title,url,folderPath,tags,type,description]=keys.map(k=>$(k).value.trim());
+ const d={title,url,folderPath,type,description,tags:tags.split(/[,、，]/).map(v=>v.trim()).filter(Boolean),id:editing>=0?docs[editing].id:'doc-'+Date.now(),owner:'共有資料',updatedAt:new Date().toLocaleDateString('sv-SE'),featured:false};
+ try{validate(d);if(editing<0)docs.push(d);else docs[editing]=d;clearRow();draw()}catch(e){say(e.message)}
+};
+$('export').onclick=()=>{
+ const root=$('root').value.trim().match(/^https:\/\/drive\.google\.com\/drive\/(?:u\/\d+\/)?folders\/([\w-]+)(?:[/?#].*)?$/);
+ if(!template||!root||!docs.length||editing!==-1||$('url').value||$('title').value){$('status').textContent='ひな形、フォルダURL、一覧への追加・更新を確認してください。';return}
+ const config=JSON.stringify({site:{title:'NEXUS DOCS',subtitle:'ドキュメントポータル',rootDriveFolderId:root[1],announcement:'資料名・説明・タグを検索。複数の言葉はスペースで区切ります。'},documents:docs}).replace(/</g,'\\u003c');
+ const text=template.replace(/(<script type="application\/json" id="catalog">)[\s\S]*?(<\/script>)/,(_,a,b)=>a+config+b);
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/html;charset=utf-8'}));a.download='portal.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ $('code').value=text;$('copy').disabled=false;$('status').textContent=docs.length+'件で生成しました。保存したファイルを開いて確認してください。'
+};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').value);$('status').textContent='コピーしました'}catch{$('code').select();$('status').textContent='選択されたコードをコピーしてください'}}
+</script></html>
